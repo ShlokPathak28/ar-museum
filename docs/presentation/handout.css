@@ -1,0 +1,608 @@
+/*
+ * Print stylesheet for the three presentation handouts.
+ *
+ * Sized to A4 and rendered by `scripts/print-handouts.mjs` through Chromium, so
+ * what the browser lays out is what the printer gets. The palette is the app's
+ * own — vault, chalk, brass, oxblood — reused as ink on paper rather than
+ * screen colours.
+ */
+
+@page {
+  size: A4;
+  margin: 0;
+}
+
+:root {
+  --vault: #0b0906;
+  --vault-soft: #17110b;
+  --chalk: #f1f0ea;
+  --chalk-deep: #e7e5db;
+  --paper: #fbfaf6;
+  --ink: #16140f;
+  --ink-soft: #5a554a;
+  --ink-faint: #8b8578;
+  --oxblood: #7a1f1a;
+  --oxblood-soft: #9b3428;
+  --brass: #9a7b33;
+  --brass-light: #c8a35d;
+  --brass-pale: #e2c894;
+  --rule: #ddd8cb;
+  --rule-soft: #eae6da;
+
+  --font-display: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  --font-body: -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "Cascadia Mono", Consolas, "SF Mono", Menlo, monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 9.1pt;
+  line-height: 1.45;
+  font-variant-numeric: tabular-nums;
+}
+
+.page {
+  width: 210mm;
+  min-height: 297mm;
+  padding: 0 15mm 12mm;
+  background:
+    radial-gradient(circle at 88% 4%, rgba(154, 123, 51, 0.07), transparent 34%),
+    var(--paper);
+}
+
+/* The handouts are composed as two deliberate pages rather than one flow, so a
+   table never lands half on each side of the break. */
+.page + .page {
+  break-before: page;
+}
+
+.running {
+  display: flex;
+  align-items: center;
+  gap: 3mm;
+  margin: 0 -15mm 7mm;
+  padding: 4.4mm 15mm;
+  background: var(--vault);
+  color: rgba(241, 240, 234, 0.62);
+  font-size: 6.4pt;
+  letter-spacing: 0.19em;
+  text-transform: uppercase;
+}
+
+.running .dot {
+  width: 1.4mm;
+  height: 1.4mm;
+  background: var(--brass);
+  border-radius: 50%;
+  flex: none;
+}
+
+.running .who {
+  margin-left: auto;
+  color: var(--brass-pale);
+}
+
+/* ── Masthead ─────────────────────────────────────────────── */
+
+.masthead {
+  position: relative;
+  margin: 0 -15mm 6mm;
+  padding: 10.5mm 15mm 7mm;
+  background: var(--vault);
+  color: var(--chalk);
+  overflow: hidden;
+}
+
+.masthead::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 2.2pt;
+  background: linear-gradient(90deg, var(--brass) 0%, var(--brass-light) 35%, var(--oxblood) 100%);
+}
+
+.masthead::before {
+  content: "";
+  position: absolute;
+  right: -18mm;
+  top: -30mm;
+  width: 74mm;
+  height: 74mm;
+  border: 0.7pt solid rgba(226, 200, 148, 0.16);
+  border-radius: 50%;
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 3mm;
+  margin: 0 0 3.4mm;
+  font-family: var(--font-body);
+  font-size: 6.6pt;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--brass-pale);
+}
+
+.eyebrow .dot {
+  width: 1.4mm;
+  height: 1.4mm;
+  background: var(--brass);
+  border-radius: 50%;
+  flex: none;
+}
+
+.eyebrow .track {
+  margin-left: auto;
+  color: rgba(226, 200, 148, 0.55);
+}
+
+.title-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 6mm;
+}
+
+.title-row h1 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 27.5pt;
+  line-height: 1.02;
+  letter-spacing: -0.015em;
+  color: var(--chalk);
+  max-width: 138mm;
+}
+
+.track-mark {
+  margin-left: auto;
+  flex: none;
+  font-family: var(--font-display);
+  font-size: 46pt;
+  line-height: 0.8;
+  color: transparent;
+  -webkit-text-stroke: 0.8pt rgba(200, 163, 93, 0.6);
+  padding-bottom: 1mm;
+}
+
+.subtitle {
+  margin: 3.2mm 0 0;
+  max-width: 150mm;
+  font-size: 9.2pt;
+  line-height: 1.45;
+  color: rgba(241, 240, 234, 0.72);
+}
+
+/* ── Track rail ───────────────────────────────────────────── */
+
+.rail {
+  display: flex;
+  gap: 0;
+  margin: 0 0 5mm;
+  border: 0.6pt solid var(--rule);
+  background: #fff;
+}
+
+.rail div {
+  flex: 1;
+  padding: 2.2mm 3mm;
+  border-right: 0.6pt solid var(--rule-soft);
+  font-size: 6.6pt;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+
+.rail div:last-child {
+  border-right: 0;
+}
+
+.rail div span {
+  display: block;
+  margin-bottom: 0.6mm;
+  font-family: var(--font-mono);
+  font-size: 6.2pt;
+  color: var(--brass);
+}
+
+.rail div.on {
+  background: var(--vault);
+  color: var(--chalk);
+}
+
+.rail div.on span {
+  color: var(--brass-light);
+}
+
+/* ── Pitch ────────────────────────────────────────────────── */
+
+.pitch {
+  margin: 0 0 5mm;
+  padding: 3mm 0 3mm 5mm;
+  border-left: 2.4pt solid var(--oxblood);
+  font-family: var(--font-display);
+  font-size: 11pt;
+  line-height: 1.42;
+  color: var(--ink);
+  break-inside: avoid;
+}
+
+.pitch em {
+  color: var(--oxblood);
+  font-style: italic;
+}
+
+/* ── Sections ─────────────────────────────────────────────── */
+
+section {
+  margin: 0 0 4.4mm;
+}
+
+h2 {
+  display: flex;
+  align-items: baseline;
+  gap: 2.6mm;
+  margin: 0 0 2.2mm;
+  font-family: var(--font-body);
+  font-size: 7pt;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--oxblood);
+}
+
+h2::after {
+  content: "";
+  flex: 1;
+  height: 0.6pt;
+  background: var(--rule);
+  transform: translateY(-0.6mm);
+}
+
+/* ── Owned areas ──────────────────────────────────────────── */
+
+table.files {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+table.files th {
+  padding: 0 2.4mm 1.4mm;
+  text-align: left;
+  font-size: 6.2pt;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  border-bottom: 0.9pt solid var(--ink);
+}
+
+table.files th:first-child {
+  padding-left: 0;
+}
+
+table.files td {
+  padding: 1.4mm 2.4mm;
+  vertical-align: top;
+  border-bottom: 0.5pt solid var(--rule-soft);
+}
+
+table.files td:first-child {
+  padding-left: 0;
+  width: 30mm;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+table.files td:last-child {
+  width: 44mm;
+  color: var(--ink-soft);
+  font-size: 8pt;
+}
+
+table.files tr:last-child td {
+  border-bottom: 0;
+}
+
+table.files code {
+  font-family: var(--font-mono);
+  font-size: 7.1pt;
+  color: var(--ink-soft);
+  word-break: break-word;
+}
+
+.code-cell code {
+  display: inline;
+}
+
+/* ── Talking points ───────────────────────────────────────── */
+
+ol.points {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: point;
+}
+
+ol.points > li {
+  position: relative;
+  padding: 0 0 1.7mm 8mm;
+  counter-increment: point;
+  break-inside: avoid;
+}
+
+ol.points > li::before {
+  content: counter(point, decimal-leading-zero);
+  position: absolute;
+  left: 0;
+  top: 0.2mm;
+  font-family: var(--font-display);
+  font-size: 10pt;
+  color: var(--brass);
+  letter-spacing: 0.02em;
+}
+
+ol.points b {
+  font-weight: 700;
+  color: var(--ink);
+}
+
+ol.points p {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 8.6pt;
+  line-height: 1.48;
+}
+
+/* ── Demo table ───────────────────────────────────────────── */
+
+table.demo {
+  width: 100%;
+  border-collapse: collapse;
+  border-top: 0.9pt solid var(--ink);
+}
+
+table.demo th {
+  padding: 1.4mm 2.4mm;
+  text-align: left;
+  font-size: 6.2pt;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  border-bottom: 0.5pt solid var(--rule);
+}
+
+table.demo th:first-child,
+table.demo td:first-child {
+  padding-left: 0;
+  width: 13mm;
+}
+
+table.demo td {
+  padding: 1.6mm 2.4mm;
+  vertical-align: top;
+  border-bottom: 0.5pt solid var(--rule-soft);
+  font-size: 8.4pt;
+  line-height: 1.4;
+  break-inside: avoid;
+}
+
+table.demo td:first-child {
+  font-family: var(--font-mono);
+  font-size: 7pt;
+  color: var(--brass);
+  padding-top: 2mm;
+}
+
+table.demo td:nth-child(2) {
+  width: 62mm;
+  font-weight: 600;
+}
+
+table.demo td:nth-child(3) {
+  color: var(--ink-soft);
+}
+
+table.demo tr:last-child td {
+  border-bottom: 0;
+}
+
+/* ── Q&A ──────────────────────────────────────────────────── */
+
+dl.qa {
+  margin: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 6mm;
+}
+
+dl.qa > div {
+  padding: 0 0 2.2mm;
+  break-inside: avoid;
+}
+
+dl.qa dt {
+  font-weight: 700;
+  font-size: 8.4pt;
+  color: var(--ink);
+  margin-bottom: 0.4mm;
+}
+
+dl.qa dd {
+  margin: 0;
+  font-size: 8.2pt;
+  line-height: 1.42;
+  color: var(--ink-soft);
+}
+
+/* ── Handoff ──────────────────────────────────────────────── */
+
+.handoff {
+  display: flex;
+  align-items: flex-start;
+  gap: 3.4mm;
+  padding: 3mm 4mm;
+  background: var(--vault);
+  color: var(--chalk);
+  break-inside: avoid;
+}
+
+.handoff .label {
+  flex: none;
+  font-size: 6.2pt;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--brass-light);
+  padding-top: 0.7mm;
+}
+
+.handoff p {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 9.6pt;
+  line-height: 1.4;
+  font-style: italic;
+}
+
+/* ── Checklist ────────────────────────────────────────────── */
+
+ul.check {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  columns: 2;
+  column-gap: 7mm;
+}
+
+ul.check li {
+  position: relative;
+  padding: 0 0 1.6mm 5mm;
+  font-size: 8.2pt;
+  line-height: 1.4;
+  color: var(--ink-soft);
+  break-inside: avoid;
+}
+
+ul.check li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 1.1mm;
+  width: 2.4mm;
+  height: 2.4mm;
+  border: 0.7pt solid var(--brass);
+}
+
+ul.fallback {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  columns: 2;
+  column-gap: 7mm;
+}
+
+ul.fallback li {
+  padding: 0 0 2.4mm;
+  font-size: 8pt;
+  line-height: 1.42;
+  color: var(--ink-soft);
+  break-inside: avoid;
+}
+
+ul.fallback b {
+  display: block;
+  margin-bottom: 0.3mm;
+  font-size: 8.2pt;
+  color: var(--ink);
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin: 0 0 5mm;
+  border-top: 0.9pt solid var(--ink);
+  border-bottom: 0.5pt solid var(--rule-soft);
+  break-inside: avoid;
+}
+
+.stats > div {
+  padding: 3mm 3mm 2.6mm 0;
+  border-right: 0.5pt solid var(--rule-soft);
+}
+
+.stats > div:last-child {
+  border-right: 0;
+}
+
+.stats b {
+  display: block;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 19pt;
+  line-height: 1;
+  color: var(--oxblood);
+}
+
+.stats span {
+  display: block;
+  margin-top: 1.2mm;
+  font-size: 6.3pt;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+
+.stats small {
+  font-size: 10pt;
+  color: var(--brass);
+}
+
+.colophon {
+  display: flex;
+  justify-content: space-between;
+  gap: 4mm;
+  margin-top: 6mm;
+  padding-top: 2.6mm;
+  border-top: 0.6pt solid var(--rule);
+  font-size: 6.6pt;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+
+.colophon .mark {
+  color: var(--brass);
+}
+
+/* ── Utilities ────────────────────────────────────────────── */
+
+.two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 7mm;
+}
+
+.keep {
+  break-inside: avoid;
+}
+
+.note {
+  margin: 2.4mm 0 0;
+  font-size: 7.6pt;
+  color: var(--ink-faint);
+  font-style: italic;
+}

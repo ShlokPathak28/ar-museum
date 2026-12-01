@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Dharohar — Track 02 — The Object Comes Alive</title>
+    <link rel="stylesheet" href="handout.css" />
+  </head>
+  <body>
+    <div class="page">
+      <header class="masthead">
+        <p class="eyebrow">
+          <span class="dot"></span>
+          Dharohar · Presentation handout
+          <span class="track">Track 02 of 03</span>
+        </p>
+        <div class="title-row">
+          <h1>The Object<br />Comes Alive</h1>
+          <div class="track-mark">02</div>
+        </div>
+        <p class="subtitle">
+          Immersive media — the GLB model viewer, AR placement, three
+          reconstruction states, and the 360° room walkthrough.
+        </p>
+      </header>
+
+      <nav class="rail">
+        <div><span>01</span>Visitor experience</div>
+        <div class="on"><span>02</span>3D · AR · 360°</div>
+        <div><span>03</span>Data · Studio · Ship</div>
+      </nav>
+
+      <p class="pitch">
+        Six objects, three ways to meet them: spin the model, stand it on your
+        desk in AR, or walk the gallery in 360° — all served from the database,
+        because the server has <em>no disk to write to</em>.
+      </p>
+
+      <section>
+        <h2>What you own</h2>
+        <table class="files">
+          <thead>
+            <tr>
+              <th>Area</th>
+              <th>Files</th>
+              <th>Why it matters</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Model viewer</td>
+              <td class="code-cell">
+                <code>src/components/three/ModelViewer.tsx</code>,
+                <code>src/types/model-viewer.ts</code>
+              </td>
+              <td>Wraps <code>&lt;model-viewer&gt;</code>; reports AR support, draws hotspots.</td>
+            </tr>
+            <tr>
+              <td>Reconstruction</td>
+              <td class="code-cell">
+                <code>src/components/three/ReconstructionViewer.tsx</code>
+              </td>
+              <td>three.js + OrbitControls + DRACOLoader, three material states.</td>
+            </tr>
+            <tr>
+              <td>Room panorama</td>
+              <td class="code-cell">
+                <code>src/components/room/{RoomViewer,RoomStage}.tsx</code>,
+                <code>src/lib/room-markers.ts</code>
+              </td>
+              <td>Equirectangular photo on a sphere; u/v markers become bearings.</td>
+            </tr>
+            <tr>
+              <td>Page glue</td>
+              <td class="code-cell">
+                <code>src/components/exhibit/ExhibitViewer.tsx</code>
+              </td>
+              <td>Chooses 2D, 3D or room per exhibit.</td>
+            </tr>
+            <tr>
+              <td>Upload rules</td>
+              <td class="code-cell">
+                <code>src/lib/model-upload.ts</code>,
+                <code>src/lib/panorama-upload.ts</code>
+              </td>
+              <td>GLB magic bytes, 4 MB cap, Draco detection.</td>
+            </tr>
+            <tr>
+              <td>Media delivery</td>
+              <td class="code-cell">
+                <code>src/app/api/models/[id]/route.ts</code>,
+                <code>src/app/api/panoramas/[id]/route.ts</code>
+              </td>
+              <td>Bytes streamed out of Turso with a long cache header.</td>
+            </tr>
+            <tr>
+              <td>Spikes &amp; TLS</td>
+              <td class="code-cell">
+                <code>src/app/spike/{ar,panorama}</code>,
+                <code>scripts/https-cert.mjs</code>
+              </td>
+              <td>Isolated tests, plus HTTPS for the phone on the LAN.</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section>
+        <h2>Five things to say</h2>
+        <ol class="points">
+          <li>
+            <p>
+              <b>Two renderers, on purpose.</b> <code>&lt;model-viewer&gt;</code>
+              is a web component: AR, lighting and the “view in your room”
+              button come free and are maintained upstream. The reconstruction
+              viewer is hand-written three.js because it needs something the
+              component will not expose — three switchable material sets on one
+              mesh.
+            </p>
+          </li>
+          <li>
+            <p>
+              <b>The demo is a state machine.</b> The viewer swaps material
+              sets — excavated, conserved, reconstructed — so a visitor sees an
+              <em>interpretation</em>, not just a pretty model. That is the
+              museum argument for 3D in a single click.
+            </p>
+          </li>
+          <li>
+            <p>
+              <b>AR is a platform feature, not a gimmick.</b>
+              <code>canActivateAR</code> is <code>null</code> until the element
+              reports, then <code>false</code> on desktop. The page tells the
+              truth instead of rendering a dead button.
+            </p>
+          </li>
+          <li>
+            <p>
+              <b>4 MB is a design limit, not a round number.</b> Vercel caps a
+              function body near 4.5 MB, so
+              <code>MAX_MODEL_BYTES</code> is 4 MB. The uploader reads the
+              12-byte GLB header — <code>glTF</code> magic, then a JSON chunk —
+              so a renamed <code>.obj</code> is refused with a sentence rather
+              than a broken viewer.
+            </p>
+          </li>
+          <li>
+            <p>
+              <b>Media lives in the database.</b> Vercel’s filesystem is
+              read-only and per-instance, so GLB and panorama bytes are rows;
+              <code>/api/models/[id]</code> streams them back with a long cache
+              header. The 360° room is a sphere with an equirectangular texture;
+              markers are stored as u/v fractions and converted to a bearing in
+              the viewer.
+            </p>
+          </li>
+        </ol>
+      </section>
+
+      </div>
+
+      <div class="page">
+        <header class="running">
+          <span class="dot"></span>
+          Dharohar · Track 02 · 3D, AR &amp; 360°
+          <span class="who">Person 2 · page 2 of 2</span>
+        </header>
+
+      <section>
+        <h2>Demo — four minutes</h2>
+        <table class="demo">
+          <thead>
+            <tr>
+              <th>Time</th>
+              <th>Do this</th>
+              <th>Say this</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>0:00</td>
+              <td>Open an exhibit with a model</td>
+              <td>“This GLB is a database row, not a CDN file.”</td>
+            </tr>
+            <tr>
+              <td>0:40</td>
+              <td>Drag to rotate, scroll to zoom</td>
+              <td>“OrbitControls with damping; the object is the hero of the page.”</td>
+            </tr>
+            <tr>
+              <td>1:10</td>
+              <td>Switch reconstruction states</td>
+              <td>“Excavated → conserved → reconstructed. Same geometry, three materials.”</td>
+            </tr>
+            <tr>
+              <td>1:45</td>
+              <td>Tap “View in your room” on a phone</td>
+              <td>“Scene Viewer on Android, Quick Look on iOS. No app install.”</td>
+            </tr>
+            <tr>
+              <td>2:30</td>
+              <td>Open a room, drag to look around</td>
+              <td>“One equirectangular photograph wrapped on a sphere.”</td>
+            </tr>
+            <tr>
+              <td>2:55</td>
+              <td>Click a wall marker</td>
+              <td>“u/v fraction → bearing → that exhibit opens.”</td>
+            </tr>
+            <tr>
+              <td>3:30</td>
+              <td>Studio upload of a bad file</td>
+              <td>“Refused before storage: wrong magic bytes, or over 4 MB.”</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="keep">
+        <h2>If they ask</h2>
+        <dl class="qa">
+          <div>
+            <dt>Why not Pannellum or Photo Sphere Viewer?</dt>
+            <dd>
+              three.js is already in the bundle for the reconstruction viewer. A
+              second panorama library is a second renderer and a second set of
+              bugs; the sphere is about forty lines.
+            </dd>
+          </div>
+          <div>
+            <dt>Does AR need an app?</dt>
+            <dd>
+              No. <code>&lt;model-viewer&gt;</code> hands off to Scene Viewer on
+              Android and Quick Look (USDZ) on iOS, both built into the OS.
+            </dd>
+          </div>
+          <div>
+            <dt>Why 4 MB and not 10?</dt>
+            <dd>
+              Vercel’s request-body ceiling, and the exhibit page already
+              carries roughly 1.3 MB. A bigger scan would undo the performance
+              work.
+            </dd>
+          </div>
+          <div>
+            <dt>Is Draco supported?</dt>
+            <dd>
+              Yes — the uploader detects it and the reconstruction viewer loads
+              <code>DRACOLoader</code>. Compression is reported, not forced.
+            </dd>
+          </div>
+        </dl>
+      </section>
+
+      <section class="keep">
+        <h2>Before you present</h2>
+        <ul class="check">
+          <li>Phone charged, on the same HTTPS origin as the laptop.</li>
+          <li>Desktop screenshots of AR as a fallback.</li>
+          <li>Pre-load the heaviest model so the first drag is not a spinner.</li>
+          <li>Test a &gt;4 MB upload and a renamed <code>.obj</code> first.</li>
+        </ul>
+        <p class="note">
+          Boundary: browsing, filters and the passport belong to Person 1;
+          auth and the Studio gate belong to Person 3. Stay on the viewer.
+        </p>
+      </section>
+
+      <section class="keep">
+        <h2>If the demo breaks</h2>
+        <ul class="fallback">
+          <li>
+            <b>AR button missing</b>
+            That is correct on desktop. Show the phone, or the screenshots —
+            the component is telling the truth.
+          </li>
+          <li>
+            <b>Model stays grey</b>
+            The GLB did not decode. Check the file is a real export, then
+            reload; the viewer retries on remount.
+          </li>
+          <li>
+            <b>Panorama is a flat photo</b>
+            WebGL is off in that browser. Open the same URL in Chrome.
+          </li>
+          <li>
+            <b>Phone cannot reach the laptop</b>
+            Same Wi-Fi, and the HTTPS origin — not <code>localhost</code>.
+          </li>
+        </ul>
+      </section>
+
+      <section class="keep">
+        <h2>Numbers worth quoting</h2>
+        <div class="stats">
+          <div><b>4<small>MB</small></b><span>Upload ceiling</span></div>
+          <div><b>3</b><span>Material states</span></div>
+          <div><b>2</b><span>Renderers, one page</span></div>
+          <div><b>360°</b><span>Room panorama</span></div>
+        </div>
+      </section>
+
+      <div class="handoff">
+        <span class="label">Handoff</span>
+        <p>
+          “That’s the object. Person 3 shows how it gets into the database — and
+          who is allowed to put it there.”
+        </p>
+      </div>
+
+      <footer class="colophon">
+        <span class="mark">Dharohar · A museum in the browser</span>
+        <span>Track 02 · 3D, AR &amp; 360° media</span>
+        <span>Person 2</span>
+      </footer>
+    </div>
+  </body>
+</html>
