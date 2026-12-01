@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Person 3 — Data, auth, Studio &amp; deployment</title>
+    <link rel="stylesheet" href="handout.css" />
+  </head>
+  <body>
+    <div class="page">
+      <header class="masthead">
+        <p class="eyebrow">
+          <span class="dot"></span>
+          Dharohar · Track 03
+          <span class="who">Person 3</span>
+        </p>
+        <div class="title-row">
+          <h1>Data, auth, Studio<br />&amp; deployment</h1>
+          <div class="num">03</div>
+        </div>
+        <p class="deck">
+          You show the back of house: how an object gets in, who is allowed to
+          put it there, and how it reaches the internet.
+        </p>
+      </header>
+
+      <section>
+        <h2>Show these screens <span class="hint">in this order</span></h2>
+        <table class="screens">
+          <tbody>
+            <tr>
+              <td class="n">1</td>
+              <td class="route">/login<span class="tag">admin account</span></td>
+              <td class="what">Sign in. It lands on the Studio dashboard.</td>
+            </tr>
+            <tr>
+              <td class="n">2</td>
+              <td class="route">/studio/exhibits</td>
+              <td class="what">Open a draft and <b>publish</b> it.</td>
+            </tr>
+            <tr>
+              <td class="n">3</td>
+              <td class="route">/exhibits</td>
+              <td class="what">The draft is public now, with no rebuild.</td>
+            </tr>
+            <tr>
+              <td class="n">4</td>
+              <td class="route">/studio/reviews</td>
+              <td class="what">Approve one review. It appears on the object page.</td>
+            </tr>
+            <tr>
+              <td class="n">5</td>
+              <td class="route">/studio/users</td>
+              <td class="what">Two admins. Everyone else is a visitor.</td>
+            </tr>
+            <tr>
+              <td class="n">6</td>
+              <td class="route">/forgot-password</td>
+              <td class="what">The reset link flow, end to end.</td>
+            </tr>
+            <tr>
+              <td class="n">7</td>
+              <td class="route">/studio<span class="tag">logged out</span></td>
+              <td class="what">Redirected to login. Show that the gate is real.</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section>
+        <h2>Know these files</h2>
+        <table class="files">
+          <tbody>
+            <tr>
+              <td class="path">prisma/schema.prisma</td>
+              <td class="why">The data model: exhibits, rooms, reviews, scans, stamps.</td>
+            </tr>
+            <tr>
+              <td class="path">src/lib/auth.ts</td>
+              <td class="why">Better Auth setup and the password-reset hook.</td>
+            </tr>
+            <tr>
+              <td class="path">src/proxy.ts</td>
+              <td class="why">Redirects anyone who is not an admin away from /studio.</td>
+            </tr>
+            <tr>
+              <td class="path">src/lib/admin.ts</td>
+              <td class="why">requireAdmin — the check every action runs itself.</td>
+            </tr>
+            <tr>
+              <td class="path">src/app/studio/exhibits/actions.ts</td>
+              <td class="why">Save, publish and delete an exhibit.</td>
+            </tr>
+            <tr>
+              <td class="path">src/lib/email.ts</td>
+              <td class="why">Sends the reset mail through SendGrid.</td>
+            </tr>
+            <tr>
+              <td class="path">scripts/db-deploy.mjs</td>
+              <td class="why">Migrations against Turso.</td>
+            </tr>
+            <tr>
+              <td class="path">e2e/ · src/lib/__tests__/</td>
+              <td class="why">153 unit tests and 32 end-to-end tests.</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <div class="handoff">
+        <span class="label">Then</span>
+        <p>“That’s the machine room. Back to the team for questions.”</p>
+      </div>
+
+      <footer class="colophon">
+        <span class="mark">Dharohar · A museum in the browser</span>
+        <span>Track 03 · Data, auth, Studio &amp; deployment</span>
+      </footer>
+    </div>
+  </body>
+</html>

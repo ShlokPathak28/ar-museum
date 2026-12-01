@@ -22,7 +22,8 @@
     "db:admin": "node scripts/make-admin.mjs",
     "db:admin:remote": "node --env-file-if-exists=.env.remote scripts/make-admin.mjs",
     "db:studio": "node scripts/db-studio.mjs",
-    "print:cards": "node scripts/print-cards.mjs"
+    "print:cards": "node scripts/print-cards.mjs",
+    "print:handouts": "node scripts/print-handouts.mjs"
   },
   "dependencies": {
     "@better-auth/prisma-adapter": "^1.7.13",

@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Person 1 — Visitor experience &amp; accessibility</title>
+    <link rel="stylesheet" href="handout.css" />
+  </head>
+  <body>
+    <div class="page">
+      <header class="masthead">
+        <p class="eyebrow">
+          <span class="dot"></span>
+          Dharohar · Track 01
+          <span class="who">Person 1</span>
+        </p>
+        <div class="title-row">
+          <h1>Visitor experience<br />&amp; accessibility</h1>
+          <div class="num">01</div>
+        </div>
+        <p class="deck">
+          You show the museum a visitor sees: browse the collection, scan a card,
+          collect stamps.
+        </p>
+      </header>
+
+      <section>
+        <h2>Show these screens <span class="hint">in this order</span></h2>
+        <table class="screens">
+          <tbody>
+            <tr>
+              <td class="n">1</td>
+              <td class="route">/</td>
+              <td class="what">The three gallery doors. Click <b>Enter the collection</b>.</td>
+            </tr>
+            <tr>
+              <td class="n">2</td>
+              <td class="route">/exhibits</td>
+              <td class="what">Type <b>bidri</b>, then filter by room and tick <b>3D only</b>. Point at the URL changing.</td>
+            </tr>
+            <tr>
+              <td class="n">3</td>
+              <td class="route">/exhibits/bidri-hookah-base</td>
+              <td class="what">One object: history, materials, where it sits in the room.</td>
+            </tr>
+            <tr>
+              <td class="n">4</td>
+              <td class="route">/scan<span class="tag">type the code TH01</span></td>
+              <td class="what">Opens the same object page a printed QR card opens.</td>
+            </tr>
+            <tr>
+              <td class="n">5</td>
+              <td class="route">/passport<span class="tag">signed in</span></td>
+              <td class="what">The stamps collected so far and the progress ring.</td>
+            </tr>
+            <tr>
+              <td class="n">6</td>
+              <td class="route">/markers<span class="tag">Ctrl + P</span></td>
+              <td class="what">The printable A6 cards. Show the print preview, not the print.</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section>
+        <h2>Know these files</h2>
+        <table class="files">
+          <tbody>
+            <tr>
+              <td class="path">src/app/page.tsx</td>
+              <td class="why">Home page and the three gallery doors.</td>
+            </tr>
+            <tr>
+              <td class="path">src/app/exhibits/page.tsx</td>
+              <td class="why">The collection grid, cached for 60 seconds.</td>
+            </tr>
+            <tr>
+              <td class="path">src/app/exhibits/[slug]/page.tsx</td>
+              <td class="why">One object page.</td>
+            </tr>
+            <tr>
+              <td class="path">src/components/exhibit/ExhibitBrowser.tsx</td>
+              <td class="why">Search and filters, done in the browser.</td>
+            </tr>
+            <tr>
+              <td class="path">src/app/x/[code]/route.ts</td>
+              <td class="why">QR code → object. Records the scan and the stamp.</td>
+            </tr>
+            <tr>
+              <td class="path">src/app/passport/page.tsx</td>
+              <td class="why">Stamps and the progress ring.</td>
+            </tr>
+            <tr>
+              <td class="path">src/app/globals.css</td>
+              <td class="why">Colours, type, the whole look.</td>
+            </tr>
+            <tr>
+              <td class="path">e2e/a11y.spec.ts</td>
+              <td class="why">Keyboard order and landmark checks.</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <div class="handoff">
+        <span class="label">Then</span>
+        <p>“That’s the visitor side. Person 2 takes the object itself.”</p>
+      </div>
+
+      <footer class="colophon">
+        <span class="mark">Dharohar · A museum in the browser</span>
+        <span>Track 01 · Visitor experience &amp; accessibility</span>
+      </footer>
+    </div>
+  </body>
+</html>

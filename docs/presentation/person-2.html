@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Person 2 — 3D, AR &amp; 360°</title>
+    <link rel="stylesheet" href="handout.css" />
+  </head>
+  <body>
+    <div class="page">
+      <header class="masthead">
+        <p class="eyebrow">
+          <span class="dot"></span>
+          Dharohar · Track 02
+          <span class="who">Person 2</span>
+        </p>
+        <div class="title-row">
+          <h1>3D, AR<br />&amp; 360° rooms</h1>
+          <div class="num">02</div>
+        </div>
+        <p class="deck">
+          You show the object come alive: rotate the model, switch what it looked
+          like, place it in the room, walk the gallery.
+        </p>
+      </header>
+
+      <section>
+        <h2>Show these screens <span class="hint">in this order</span></h2>
+        <table class="screens">
+          <tbody>
+            <tr>
+              <td class="n">1</td>
+              <td class="route">/exhibits/bidri-hookah-base<span class="tag">Object tab</span></td>
+              <td class="what">Drag to rotate, scroll to zoom. “This model is a database row, not a file on a disk.”</td>
+            </tr>
+            <tr>
+              <td class="n">2</td>
+              <td class="route">same page<span class="tag">Reconstruction tab</span></td>
+              <td class="what">Switch <b>Excavated → Conserved → Reconstructed</b>. Same shape, three materials.</td>
+            </tr>
+            <tr>
+              <td class="n">3</td>
+              <td class="route">same page<span class="tag">on a phone</span></td>
+              <td class="what">Tap <b>View in your room</b>. AR opens in the camera, no app install.</td>
+            </tr>
+            <tr>
+              <td class="n">4</td>
+              <td class="route">/rooms</td>
+              <td class="what">The two rooms. Each one is a full 360° walkthrough.</td>
+            </tr>
+            <tr>
+              <td class="n">5</td>
+              <td class="route">/rooms/material-worlds</td>
+              <td class="what">Drag to look around. One photograph wrapped on a sphere.</td>
+            </tr>
+            <tr>
+              <td class="n">6</td>
+              <td class="route">same room<span class="tag">click a marker</span></td>
+              <td class="what">A marker on the wall opens the exhibit standing there.</td>
+            </tr>
+            <tr>
+              <td class="n">7</td>
+              <td class="route">/studio/exhibits/new<span class="tag">upload a bad file</span></td>
+              <td class="what">A <code>.obj</code> renamed to <code>.glb</code> is refused before it is saved.</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section>
+        <h2>Know these files</h2>
+        <table class="files">
+          <tbody>
+            <tr>
+              <td class="path">src/components/three/ModelViewer.tsx</td>
+              <td class="why">The 3D viewer, the AR button, the numbered hotspots.</td>
+            </tr>
+            <tr>
+              <td class="path">src/components/three/ReconstructionViewer.tsx</td>
+              <td class="why">three.js viewer with the three material states.</td>
+            </tr>
+            <tr>
+              <td class="path">src/components/room/RoomViewer.tsx</td>
+              <td class="why">The panorama sphere and its markers.</td>
+            </tr>
+            <tr>
+              <td class="path">src/lib/model-upload.ts</td>
+              <td class="why">GLB header check and the 4 MB limit.</td>
+            </tr>
+            <tr>
+              <td class="path">src/lib/room-markers.ts</td>
+              <td class="why">Where each marker sits in the photo.</td>
+            </tr>
+            <tr>
+              <td class="path">src/lib/panorama-upload.ts</td>
+              <td class="why">Panorama checks before a room photo is saved.</td>
+            </tr>
+            <tr>
+              <td class="path">src/app/api/models/[id]/route.ts</td>
+              <td class="why">Serves the model bytes out of the database.</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <div class="handoff">
+        <span class="label">Then</span>
+        <p>“That’s the object. Person 3 shows how it gets into the database.”</p>
+      </div>
+
+      <footer class="colophon">
+        <span class="mark">Dharohar · A museum in the browser</span>
+        <span>Track 02 · 3D, AR &amp; 360° rooms</span>
+      </footer>
+    </div>
+  </body>
+</html>

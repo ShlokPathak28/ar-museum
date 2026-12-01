@@ -1,0 +1,318 @@
+/*
+ * One-page handout stylesheet.
+ *
+ * Two lists and nothing else: the screens a presenter clicks through, and the
+ * files they should be able to point at. Sized for A4 and rendered by
+ * `scripts/print-handouts.mjs`, so the browser's layout is the printed one.
+ *
+ * Colours are the app's own — vault, chalk, brass, oxblood — reused as ink.
+ */
+
+@page {
+  size: A4;
+  margin: 0;
+}
+
+:root {
+  --vault: #0b0906;
+  --chalk: #f1f0ea;
+  --paper: #fbfaf6;
+  --ink: #16140f;
+  --ink-soft: #4f4a3f;
+  --ink-faint: #8b8578;
+  --oxblood: #7a1f1a;
+  --brass: #9a7b33;
+  --brass-light: #c8a35d;
+  --brass-pale: #e2c894;
+  --rule: #ddd8cb;
+  --rule-soft: #ebe7db;
+
+  --font-display: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  --font-body: -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "Cascadia Mono", Consolas, "SF Mono", Menlo, monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 10pt;
+  line-height: 1.4;
+  font-variant-numeric: tabular-nums;
+}
+
+.page {
+  width: 210mm;
+  min-height: 297mm;
+  padding: 0 15mm 12mm;
+  background:
+    radial-gradient(circle at 90% 6%, rgba(154, 123, 51, 0.07), transparent 36%),
+    var(--paper);
+}
+
+/* ── Masthead ─────────────────────────────────────────────── */
+
+.masthead {
+  position: relative;
+  margin: 0 -15mm 7mm;
+  padding: 11mm 15mm 8mm;
+  background: var(--vault);
+  color: var(--chalk);
+  overflow: hidden;
+}
+
+.masthead::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 2.2pt;
+  background: linear-gradient(90deg, var(--brass) 0%, var(--brass-light) 40%, var(--oxblood) 100%);
+}
+
+.masthead::before {
+  content: "";
+  position: absolute;
+  right: -20mm;
+  top: -26mm;
+  width: 70mm;
+  height: 70mm;
+  border: 0.7pt solid rgba(226, 200, 148, 0.16);
+  border-radius: 50%;
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 3mm;
+  margin: 0 0 3.4mm;
+  font-size: 7pt;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--brass-pale);
+}
+
+.eyebrow .dot {
+  width: 1.5mm;
+  height: 1.5mm;
+  background: var(--brass);
+  border-radius: 50%;
+  flex: none;
+}
+
+.eyebrow .who {
+  margin-left: auto;
+  color: rgba(226, 200, 148, 0.55);
+}
+
+.title-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 6mm;
+}
+
+.title-row h1 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 29pt;
+  line-height: 1.03;
+  letter-spacing: -0.015em;
+  color: var(--chalk);
+}
+
+.title-row .num {
+  margin-left: auto;
+  flex: none;
+  font-family: var(--font-display);
+  font-size: 44pt;
+  line-height: 0.8;
+  color: transparent;
+  -webkit-text-stroke: 0.8pt rgba(200, 163, 93, 0.6);
+  padding-bottom: 1mm;
+}
+
+.deck {
+  margin: 3.6mm 0 0;
+  max-width: 152mm;
+  font-size: 10pt;
+  line-height: 1.45;
+  color: rgba(241, 240, 234, 0.74);
+}
+
+/* ── Sections ─────────────────────────────────────────────── */
+
+section {
+  margin: 0 0 6mm;
+}
+
+h2 {
+  display: flex;
+  align-items: baseline;
+  gap: 3mm;
+  margin: 0 0 2.6mm;
+  font-size: 7.4pt;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--oxblood);
+}
+
+h2 .hint {
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  text-transform: none;
+  color: var(--ink-faint);
+  font-size: 8pt;
+}
+
+h2::after {
+  content: "";
+  flex: 1;
+  height: 0.6pt;
+  background: var(--rule);
+  transform: translateY(-0.7mm);
+}
+
+/* ── Screens table ────────────────────────────────────────── */
+
+table.screens {
+  width: 100%;
+  border-collapse: collapse;
+  border-top: 1pt solid var(--ink);
+}
+
+table.screens td {
+  padding: 2.9mm 0;
+  vertical-align: baseline;
+  border-bottom: 0.5pt solid var(--rule-soft);
+}
+
+table.screens tr:last-child td {
+  border-bottom: 0;
+}
+
+table.screens .n {
+  width: 9mm;
+  font-family: var(--font-display);
+  font-size: 12pt;
+  color: var(--brass);
+}
+
+table.screens .route {
+  width: 66mm;
+  padding-right: 5mm;
+  font-family: var(--font-mono);
+  font-size: 9.6pt;
+  font-weight: 600;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+}
+
+table.screens .route .tag {
+  display: block;
+  margin-top: 0.6mm;
+  font-family: var(--font-body);
+  font-size: 7.4pt;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+
+table.screens .what {
+  font-size: 9.4pt;
+  line-height: 1.4;
+  color: var(--ink-soft);
+}
+
+table.screens .what b {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+/* ── Files table ──────────────────────────────────────────── */
+
+table.files {
+  width: 100%;
+  border-collapse: collapse;
+  border-top: 1pt solid var(--ink);
+}
+
+table.files td {
+  padding: 2.1mm 0;
+  vertical-align: baseline;
+  border-bottom: 0.5pt solid var(--rule-soft);
+}
+
+table.files tr:last-child td {
+  border-bottom: 0;
+}
+
+table.files .path {
+  width: 88mm;
+  padding-right: 5mm;
+  font-family: var(--font-mono);
+  font-size: 8.5pt;
+  color: var(--ink);
+}
+
+table.files .why {
+  font-size: 9pt;
+  color: var(--ink-soft);
+}
+
+/* ── Handoff ──────────────────────────────────────────────── */
+
+.handoff {
+  display: flex;
+  align-items: baseline;
+  gap: 4mm;
+  margin-top: 1mm;
+  padding: 3.4mm 4.5mm;
+  background: var(--vault);
+  color: var(--chalk);
+}
+
+.handoff .label {
+  flex: none;
+  font-size: 6.6pt;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--brass-light);
+}
+
+.handoff p {
+  margin: 0;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 10pt;
+  line-height: 1.35;
+}
+
+.colophon {
+  display: flex;
+  justify-content: space-between;
+  gap: 4mm;
+  margin-top: 5mm;
+  padding-top: 2.4mm;
+  border-top: 0.6pt solid var(--rule);
+  font-size: 6.8pt;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+
+.colophon .mark {
+  color: var(--brass);
+}
