@@ -27,6 +27,10 @@ describe("safeNextPath", () => {
     "///evil.example",
     "\\\\evil.example\\share",
     "/\\evil.example",
+    "/\t/evil.example",
+    "/\n/evil.example",
+    "/\r/evil.example",
+    "/ /evil.example",
   ])("rejects the off-site value %s", (raw) => {
     expect(safeNextPath(raw)).toBe("/");
   });

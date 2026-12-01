@@ -3,6 +3,8 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import type QrScanner from "qr-scanner";
 
+import BracketMark from "@/components/site/BracketMark";
+
 type ScanStatus = "idle" | "starting" | "scanning" | "found" | "error";
 type Notice = { source: "camera" | "manual"; text: string };
 
@@ -99,7 +101,7 @@ export default function ScanPanel({
     if (!window.isSecureContext) {
       setStatus("error");
       setCameraError(
-        "The camera needs HTTPS. Open the site with `npm run dev:https`, or use the short code.",
+        "The camera needs a secure (HTTPS) connection. Use the short code instead.",
       );
       return;
     }
@@ -178,13 +180,13 @@ export default function ScanPanel({
             : "Camera off. Start it, or type the short code.";
 
   return (
-    <div className="mt-8 grid gap-8 lg:grid-cols-[1.1fr_0.9fr]">
-      <section aria-labelledby="camera-heading">
+    <div className="mt-10 grid gap-8 lg:grid-cols-[1.1fr_0.9fr]">
+      <section aria-labelledby="camera-heading" className="flex flex-col">
         <h2 id="camera-heading" className="sr-only">
           Camera scanner
         </h2>
 
-        <div className="relative aspect-[4/3] overflow-hidden border border-ink/10 bg-ink">
+        <div className="relative aspect-[4/3] overflow-hidden bg-vault shadow-[0_32px_70px_-45px_rgba(22,20,15,0.85)] lg:aspect-auto lg:min-h-[22rem] lg:flex-1">
           {/* The library sets playsInline/muted itself; the attributes keep SSR honest. */}
           <video
             ref={videoRef}
@@ -194,21 +196,36 @@ export default function ScanPanel({
             aria-label="Camera preview"
           />
 
+          {/* The viewfinder: brass corners that frame the card, over the video and the idle state alike. */}
+          <span aria-hidden className="pointer-events-none absolute inset-5 z-[2] sm:inset-8">
+            <span className="absolute left-0 top-0 h-8 w-8 border-l-2 border-t-2 border-brass-light" />
+            <span className="absolute right-0 top-0 h-8 w-8 border-r-2 border-t-2 border-brass-light" />
+            <span className="absolute bottom-0 left-0 h-8 w-8 border-b-2 border-l-2 border-brass-light" />
+            <span className="absolute bottom-0 right-0 h-8 w-8 border-b-2 border-r-2 border-brass-light" />
+          </span>
+
           {status !== "scanning" ? (
-            <div className="absolute inset-0 grid place-items-center bg-ink/85 p-6 text-center">
+            <div className="absolute inset-0 z-[1] grid place-items-center bg-vault p-10 text-center text-chalk">
+              <span
+                aria-hidden
+                className="scan-line pointer-events-none absolute inset-x-10 top-[12%] h-px bg-gradient-to-r from-transparent via-brass-light/70 to-transparent sm:inset-x-14"
+              />
               {status === "starting" || status === "found" ? (
-                <p className="font-mono text-[11px] uppercase tracking-widest text-paper/70">
+                <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-brass-pale">
                   {statusText}
                 </p>
               ) : (
                 <div className="max-w-xs">
-                  <p className="text-sm leading-relaxed text-paper/80">
-                    {status === "error" ? statusText : "The camera is off."}
+                  <BracketMark className="mx-auto h-12 w-12" />
+                  <p className="mt-5 text-sm leading-relaxed text-chalk/70">
+                    {status === "error"
+                      ? statusText
+                      : "Point the camera at the QR on the card beside an object."}
                   </p>
                   <button
                     type="button"
                     onClick={startCamera}
-                    className="mt-4 bg-paper px-4 py-2 text-sm font-medium text-ink"
+                    className="mt-6 bg-brass-light px-6 py-3 text-[13px] font-medium text-vault transition-colors hover:bg-chalk"
                   >
                     {status === "error" ? "Try the camera again" : "Start camera"}
                   </button>
@@ -220,7 +237,7 @@ export default function ScanPanel({
 
         <div className="mt-3 flex flex-wrap items-center gap-3">
           <p aria-live="polite" className="text-sm text-ink-soft">
-            {statusText}
+            {status === "idle" ? "The camera stays on this device. Nothing is uploaded." : statusText}
           </p>
           {status === "scanning" ? (
             <button
@@ -286,11 +303,11 @@ export default function ScanPanel({
               title="Four to twelve letters or digits, e.g. BH02"
               maxLength={12}
               aria-describedby={notice?.source === "manual" ? "code-error" : undefined}
-              className="w-full border border-ink/15 bg-paper px-3 py-2 font-mono text-sm uppercase tracking-widest outline-none focus-visible:border-oxblood"
+              className="w-full border border-ink/20 bg-chalk px-3 py-2.5 font-mono text-sm uppercase tracking-widest outline-none transition-colors placeholder:text-ink-soft/60 focus-visible:border-oxblood"
             />
             <button
               type="submit"
-              className="shrink-0 bg-ink px-4 py-2 text-sm font-medium text-paper"
+              className="shrink-0 bg-ink px-5 py-2.5 text-sm font-medium text-paper transition-colors hover:bg-oxblood"
             >
               Open
             </button>
@@ -311,15 +328,26 @@ export default function ScanPanel({
           <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-ink-soft">
             On display
           </p>
-          <ul className="mt-2 space-y-1.5">
+          <ul className="mt-2">
             {codes.map((exhibit) => (
               <li key={exhibit.code}>
                 {/* Plain <a>: /x/[code] is a redirecting route handler, not a page. */}
-                <a href={`/x/${exhibit.code}`} className="group flex items-baseline gap-3 text-sm">
-                  <span className="font-mono text-xs tracking-widest text-oxblood group-hover:underline">
+                <a
+                  href={`/x/${exhibit.code}`}
+                  className="group flex items-baseline gap-3 border-b border-ink/10 py-2 text-sm transition-colors hover:border-oxblood"
+                >
+                  <span className="font-mono text-xs tracking-widest text-oxblood">
                     {exhibit.code}
                   </span>
-                  <span className="text-ink-soft group-hover:text-ink">{exhibit.title}</span>
+                  <span className="flex-1 text-ink-soft transition-colors group-hover:text-ink">
+                    {exhibit.title}
+                  </span>
+                  <span
+                    aria-hidden
+                    className="text-oxblood opacity-0 transition-[opacity,transform] duration-300 group-hover:translate-x-1 group-hover:opacity-100"
+                  >
+                    →
+                  </span>
                 </a>
               </li>
             ))}

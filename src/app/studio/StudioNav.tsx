@@ -54,7 +54,7 @@ export default function StudioNav() {
             key={item.href}
             href={item.href}
             aria-current={active ? "page" : undefined}
-            className={`relative text-[12px] transition-colors after:absolute after:-bottom-1 after:left-0 after:h-px after:bg-brass-light after:transition-[width] after:duration-300 sm:text-[13px] ${
+            className={`relative text-[12px] leading-none transition-colors after:absolute after:-bottom-1 after:left-0 after:h-px after:bg-brass-light after:transition-[width] after:duration-300 sm:text-[13px] ${
               active
                 ? "text-chalk after:w-full"
                 : "text-chalk/60 hover:text-chalk hover:after:w-full"

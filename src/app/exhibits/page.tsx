@@ -51,11 +51,15 @@ export default async function ExhibitsPage() {
     accent: accentForTags(exhibit.tags).color,
   }));
 
+  const roomCount = new Set(exhibits.map((exhibit) => exhibit.room.slug)).size;
+
   return (
     <>
       <SiteHeader />
       <PageMasthead
-        eyebrow={`${exhibits.length} objects · two rooms`}
+        eyebrow={`${exhibits.length} ${exhibits.length === 1 ? "object" : "objects"} · ${roomCount} ${
+          roomCount === 1 ? "room" : "rooms"
+        }`}
         title="The collection"
         lede="Each entry opens with its history, the material it is made from, and, where a model exists, an object you can turn over."
         aside={
@@ -95,7 +99,8 @@ export default async function ExhibitsPage() {
           <ExhibitBrowser exhibits={browse} />
         </Suspense>
       </main>
-      <SiteFooter />
+      {/* This is the collection: its footer need not offer a way back to it. */}
+      <SiteFooter hideCollectionCta />
     </>
   );
 }

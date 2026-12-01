@@ -268,7 +268,7 @@ export default function RoomForm({ room }: Props) {
         {room ? (
           <Link
             href={`/rooms/${room.slug}`}
-            className="ml-auto font-mono text-[10px] uppercase tracking-[0.16em] text-ink-soft hover:text-ink"
+            className="ml-auto font-mono text-[10.5px] uppercase tracking-[0.16em] text-ink-soft hover:text-ink"
           >
             View public page ↗
           </Link>

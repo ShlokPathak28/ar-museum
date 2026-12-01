@@ -36,6 +36,7 @@ const STARS = [1, 2, 3, 4, 5];
 export default function ReviewSection({ exhibitId, slug, reviews, average, count }: Props) {
   const { data: session, isPending: sessionPending } = authClient.useSession();
   const [myReviewId, setMyReviewId] = useState<string | null>(null);
+  const [myReviewHidden, setMyReviewHidden] = useState(false);
   const [formError, setFormError] = useState<string | null>(null);
   const [isPending, startTransition] = useTransition();
 
@@ -80,16 +81,18 @@ export default function ReviewSection({ exhibitId, slug, reviews, average, count
 
     fetch(`/api/v1/reviews/mine?exhibitId=${encodeURIComponent(exhibitId)}`)
       .then((response) => (response.ok ? response.json() : null))
-      .then((data: { review: { id: string; rating: number; body: string } | null } | null) => {
+      .then((data: { review: { id: string; rating: number; body: string; status: string } | null } | null) => {
         if (cancelled) return;
 
         if (!data?.review) {
           setMyReviewId(null);
+          setMyReviewHidden(false);
           reset({ rating: 0, body: "" });
           return;
         }
 
         setMyReviewId(data.review.id);
+        setMyReviewHidden(data.review.status === "HIDDEN");
         reset({ rating: data.review.rating, body: data.review.body });
       })
       .catch(() => {
@@ -151,11 +154,19 @@ export default function ReviewSection({ exhibitId, slug, reviews, average, count
 
   return (
     <section aria-labelledby="reviews-heading" className="mt-16 border-t border-ink/10 pt-10">
-      <div className="flex flex-wrap items-baseline justify-between gap-3">
-        <h2 id="reviews-heading" className="font-serif text-2xl tracking-tight">
-          Visitor reviews
-        </h2>
-        <p className="font-mono text-[11px] uppercase tracking-widest text-ink-soft">
+      <div className="flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <p className="font-mono text-[10.5px] uppercase tracking-[0.22em] text-oxblood">
+            In their words
+          </p>
+          <h2
+            id="reviews-heading"
+            className="mt-3 font-serif text-[clamp(1.8rem,3vw,2.4rem)] tracking-tight"
+          >
+            Visitor reviews
+          </h2>
+        </div>
+        <p className="font-mono text-[10.5px] uppercase tracking-[0.18em] text-ink-soft">
           {count === 0
             ? "No reviews yet"
             : `${average?.toFixed(1) ?? "–"} / 5 · ${count} ${count === 1 ? "review" : "reviews"}`}
@@ -177,7 +188,7 @@ export default function ReviewSection({ exhibitId, slug, reviews, average, count
               </p>
               <Link
                 href={`/login?next=${encodeURIComponent(`/exhibits/${slug}`)}`}
-                className="mt-4 inline-block bg-ink px-4 py-2 text-sm font-medium text-paper"
+                className="mt-4 inline-block bg-ink px-5 py-2.5 text-sm font-medium text-paper transition-colors hover:bg-oxblood"
               >
                 Sign in to review
               </Link>
@@ -243,7 +254,7 @@ export default function ReviewSection({ exhibitId, slug, reviews, average, count
                   rows={5}
                   placeholder="What caught your eye? A detail, a material, a story."
                   {...register("body")}
-                  className="mt-1.5 w-full border border-ink/15 bg-paper px-3 py-2 text-sm leading-relaxed outline-none focus-visible:border-oxblood"
+                  className="mt-1.5 w-full border border-ink/20 bg-chalk px-3.5 py-3 text-[15px] leading-relaxed outline-none transition-colors focus-visible:border-oxblood focus-visible:bg-paper"
                 />
                 {errors.body ? (
                   <p role="alert" className="mt-2 text-sm text-oxblood">
@@ -251,6 +262,13 @@ export default function ReviewSection({ exhibitId, slug, reviews, average, count
                   </p>
                 ) : null}
               </div>
+
+              {myReviewHidden ? (
+                <p role="status" className="bg-ink/5 px-3 py-2 text-sm text-ink-soft">
+                  A moderator has hidden your review, so other visitors cannot see it. Editing it will not
+                  bring it back.
+                </p>
+              ) : null}
 
               {formError ? (
                 <p role="alert" className="bg-oxblood/10 px-3 py-2 text-sm text-oxblood">
@@ -262,7 +280,7 @@ export default function ReviewSection({ exhibitId, slug, reviews, average, count
                 <button
                   type="submit"
                   disabled={isPending}
-                  className="bg-ink px-4 py-2 text-sm font-medium text-paper disabled:opacity-60"
+                  className="bg-ink px-5 py-2.5 text-sm font-medium text-paper transition-colors hover:bg-oxblood disabled:opacity-60"
                 >
                   {isPending ? "Saving…" : myReviewId ? "Update review" : "Post review"}
                 </button>
@@ -270,7 +288,7 @@ export default function ReviewSection({ exhibitId, slug, reviews, average, count
                   <button
                     type="button"
                     onClick={onDelete}
-                    disabled={isPending}
+                    disabled={isPending || myReviewHidden}
                     className="font-mono text-[11px] uppercase tracking-widest text-ink-soft hover:text-rust disabled:opacity-60"
                   >
                     Delete my review
@@ -295,20 +313,20 @@ export default function ReviewSection({ exhibitId, slug, reviews, average, count
                 }`}
               >
                 <div className="flex flex-wrap items-baseline justify-between gap-2">
-                  <p className="font-medium">
+                  <p className="font-serif text-lg tracking-tight">
                     {review.authorName}
                     {review.isMine ? <span className="text-ink-soft"> (you)</span> : null}
                   </p>
                   <p
                     aria-label={`${review.rating} out of 5`}
-                    className="font-mono text-xs tracking-widest text-oxblood"
+                    className="text-sm tracking-widest text-brass"
                   >
                     {"★".repeat(review.rating)}
-                    {"☆".repeat(5 - review.rating)}
+                    <span className="text-ink/20">{"★".repeat(5 - review.rating)}</span>
                   </p>
                 </div>
                 <p className="mt-2 text-sm leading-relaxed text-ink-soft">{review.body}</p>
-                <p className="mt-3 font-mono text-[10px] uppercase tracking-widest text-ink-soft">
+                <p className="mt-3 font-mono text-[10.5px] uppercase tracking-[0.16em] text-ink-soft">
                   {review.pending ? "Saving…" : formatDate(review.createdAt)}
                 </p>
               </li>

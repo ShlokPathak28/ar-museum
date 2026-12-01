@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
+import { requireAdmin } from "@/lib/admin";
 import { prisma } from "@/lib/db";
 import { formatDate } from "@/lib/format-date";
 import { formatBytes } from "@/lib/model-upload";
@@ -22,6 +23,8 @@ const TABS = [
 ] as const;
 
 export default async function StudioExhibitsPage({ searchParams }: Props) {
+  await requireAdmin();
+
   const requested = (await searchParams).status;
   const status =
     requested === "PUBLISHED" || requested === "DRAFT" ? requested : ("ALL" as const);
@@ -52,7 +55,7 @@ export default async function StudioExhibitsPage({ searchParams }: Props) {
     <main id="main" tabIndex={-1} className="mx-auto w-full max-w-6xl px-5 pb-24 pt-10 sm:px-8">
       <div className="flex flex-wrap items-end justify-between gap-4 border-b border-ink/15 pb-5">
         <div>
-          <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-oxblood">
+          <p className="font-mono text-[10.5px] uppercase tracking-[0.22em] text-oxblood">
             {counts.PUBLISHED} published · {counts.DRAFT} drafts
           </p>
           <h1 className="mt-2 font-serif text-4xl tracking-tight">Exhibits</h1>
@@ -75,7 +78,7 @@ export default async function StudioExhibitsPage({ searchParams }: Props) {
               key={tab.value}
               href={href}
               aria-current={active ? "page" : undefined}
-              className={`border px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.16em] transition-colors ${
+              className={`border px-3 py-1.5 font-mono text-[10.5px] uppercase tracking-[0.16em] transition-colors ${
                 active
                   ? "border-ink bg-ink text-paper"
                   : "border-ink/15 text-ink-soft hover:border-ink/40 hover:text-ink"
@@ -95,7 +98,7 @@ export default async function StudioExhibitsPage({ searchParams }: Props) {
         <div className="mt-6 overflow-x-auto border border-ink/12 bg-paper">
           <table className="w-full min-w-[46rem] border-collapse text-left text-sm">
             <thead>
-              <tr className="border-b border-ink/15 font-mono text-[10px] uppercase tracking-[0.16em] text-ink-soft">
+              <tr className="border-b border-ink/15 font-mono text-[10.5px] uppercase tracking-[0.16em] text-ink-soft">
                 <th scope="col" className="px-4 py-3 font-normal">
                   Code
                 </th>
@@ -135,7 +138,7 @@ export default async function StudioExhibitsPage({ searchParams }: Props) {
                       >
                         {exhibit.title}
                       </Link>
-                      <p className="mt-0.5 font-mono text-[10px] uppercase tracking-[0.16em]">
+                      <p className="mt-0.5 font-mono text-[10.5px] uppercase tracking-[0.16em]">
                         {exhibit.modelAsset ? (
                           <span className="text-ink-soft">
                             3D · {formatBytes(exhibit.modelAsset.size)}
@@ -155,14 +158,14 @@ export default async function StudioExhibitsPage({ searchParams }: Props) {
                     <td className="px-4 py-3 text-ink-soft">{exhibit.room.name}</td>
                     <td className="px-4 py-3">
                       <span
-                        className={`font-mono text-[9px] uppercase tracking-[0.16em] ${
+                        className={`font-mono text-[10.5px] uppercase tracking-[0.16em] ${
                           published ? "text-ink" : "text-rust"
                         }`}
                       >
                         {exhibit.status}
                       </span>
                     </td>
-                    <td className="px-4 py-3 font-mono text-[10px] uppercase tracking-[0.12em] text-ink-soft">
+                    <td className="px-4 py-3 font-mono text-[10.5px] uppercase tracking-[0.12em] text-ink-soft">
                       {exhibit._count.reviews} reviews · {exhibit._count.stamps} stamps
                     </td>
                     <td className="px-4 py-3 text-[13px] text-ink-soft">

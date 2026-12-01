@@ -115,7 +115,7 @@ export default function ExhibitForm({ rooms, exhibit }: Props) {
           past everything else and guessing that "Media and model" held it. */}
       <nav
         aria-label="Sections of this form"
-        className="flex flex-wrap items-center gap-x-4 gap-y-2 border-y border-ink/10 py-3 font-mono text-[10px] uppercase tracking-[0.16em]"
+        className="flex flex-wrap items-center gap-x-4 gap-y-2 border-y border-ink/10 py-3 font-mono text-[10.5px] uppercase tracking-[0.16em]"
       >
         <span className="text-ink-soft">Jump to</span>
         {[
@@ -316,7 +316,7 @@ export default function ExhibitForm({ rooms, exhibit }: Props) {
 
         <div>
           <label htmlFor="facts" className={labelClass}>
-            Four things to notice
+            Things to notice
           </label>
           <textarea id="facts" rows={4} {...register("facts")} className={fieldClass} />
           <p className={hintClass}>One fact per line; up to eight.</p>

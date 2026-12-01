@@ -112,176 +112,23 @@
 }
 
 /*
- * The entrance. A dark vestibule with two monumental doors. The seam breathes,
- * then the doors part and the hall behind is already lit.
+ * The opening: a point-cloud scan of the lead object over the home page
+ * (src/components/site/PointCloudOpening.tsx).
  *
- * It is decoration, not a gate: the page behind is rendered, the panels are
- * aria-hidden, a click or Escape/Enter/Space opens them immediately, and
- * `prefers-reduced-motion` removes them from the layout entirely. The
- * <noscript> rule is the one case CSS cannot cover: without JavaScript nothing
- * would ever set data-open, so the doors must not exist at all.
+ * It is decoration, not a gate: the page behind is rendered, Skip and
+ * Escape/Enter/Space jump to the landing, and `prefers-reduced-motion` removes
+ * the layer from the layout entirely. The component's <noscript> rule covers
+ * the one case CSS cannot: without JavaScript nothing would ever fade the curtain.
  */
-.gallery-doors {
+.opening {
   position: fixed;
   inset: 0;
   z-index: 100;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  background: var(--color-vault);
-  transition:
-    visibility 0s linear 1700ms,
-    opacity 600ms ease 1050ms;
-}
-
-.gallery-doors[data-open="true"] {
-  visibility: hidden;
-  opacity: 0;
-  pointer-events: none;
-}
-
-.gallery-door {
-  position: relative;
-  overflow: hidden;
-  background:
-    repeating-linear-gradient(
-      90deg,
-      rgba(0, 0, 0, 0.5) 0px,
-      rgba(0, 0, 0, 0.5) 1px,
-      rgba(255, 255, 255, 0.028) 2px,
-      rgba(255, 255, 255, 0.028) 3px,
-      transparent 4px,
-      transparent 38px
-    ),
-    linear-gradient(180deg, #241c13 0%, #17110b 55%, #0a0705 100%);
-  box-shadow: inset 0 0 170px 24px rgba(0, 0, 0, 0.88);
-  transition: transform 1600ms cubic-bezier(0.7, 0, 0.2, 1);
-  will-change: transform;
-}
-
-.gallery-door-left {
-  border-right: 1px solid rgba(226, 200, 148, 0.22);
-}
-
-.gallery-door::before {
-  content: "";
-  position: absolute;
-  inset: 28px;
-  border: 1px solid rgba(200, 163, 93, 0.22);
-  box-shadow:
-    inset 0 0 0 9px rgba(0, 0, 0, 0.26),
-    inset 0 0 70px rgba(0, 0, 0, 0.55);
-}
-
-.gallery-door::after {
-  content: "";
-  position: absolute;
-  top: 7%;
-  bottom: 7%;
-  width: 1px;
-  background: linear-gradient(
-    to bottom,
-    transparent,
-    rgba(226, 200, 148, 0.4),
-    transparent
-  );
-}
-
-.gallery-door-left::after {
-  right: 0;
-}
-
-.gallery-door-right::after {
-  left: 0;
-}
-
-/* The light behind the seam: it is the only thing that moves before the doors do. */
-.gallery-light {
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  pointer-events: none;
-  background:
-    radial-gradient(
-      46% 62% at 50% 48%,
-      rgba(240, 214, 164, 0.2),
-      transparent 70%
-    ),
-    linear-gradient(
-      90deg,
-      transparent 49.6%,
-      rgba(240, 214, 164, 0.55) 50%,
-      transparent 50.4%
-    );
-  animation: seam-breathe 4.5s ease-in-out infinite;
-  transition: opacity 500ms ease;
-}
-
-@keyframes seam-breathe {
-  0%,
-  100% {
-    opacity: 0.5;
-  }
-  50% {
-    opacity: 0.95;
-  }
-}
-
-/* A bloom of hall light as the doors open. */
-.gallery-flood {
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  pointer-events: none;
-  opacity: 0;
-  background: radial-gradient(
-    58% 78% at 50% 50%,
-    rgba(255, 233, 191, 0.6),
-    rgba(240, 214, 164, 0.16) 46%,
-    transparent 76%
-  );
-  transition: opacity 550ms ease;
-}
-
-.gallery-doors[data-open="true"] .gallery-flood {
-  opacity: 1;
-}
-
-.gallery-veil {
-  position: absolute;
-  inset: 0;
-  z-index: 3;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: space-between;
-  padding: clamp(1.75rem, 4.5vw, 3.75rem) 1.5rem;
-  text-align: center;
-  pointer-events: none;
-  transition:
-    opacity 350ms ease,
-    transform 900ms cubic-bezier(0.7, 0, 0.2, 1);
-}
-
-.gallery-doors[data-open="true"] .gallery-veil {
-  opacity: 0;
-  transform: translateY(-10px);
-}
-
-.gallery-doors[data-open="true"] .gallery-door-left {
-  transform: translateX(-101%);
-}
-
-.gallery-doors[data-open="true"] .gallery-door-right {
-  transform: translateX(101%);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .gallery-doors {
+  .opening {
     display: none;
-  }
-
-  .gallery-light {
-    animation: none;
   }
 }
 
@@ -361,5 +208,71 @@
   .markers-page .card-qr {
     width: 34mm;
     height: 34mm;
+  }
+}
+
+/* Hero focus: while the pointer is on the lead object, HeroObject sets
+   data-focus="object" on the section. The rest of the hero blurs and dims, the
+   object lifts with a brass halo, and a highlight follows the cursor. */
+:root {
+  --lift: 1.03; /* keep equal to LIFT in HeroObject */
+  --ease-soft: cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+.hero-object__lift {
+  transition: transform 1s var(--ease-soft);
+  will-change: transform;
+}
+.hero-object__img {
+  filter: drop-shadow(0 30px 40px rgba(0, 0, 0, 0.55));
+  transition: filter 0.5s ease;
+}
+.hero-object__shine {
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  mix-blend-mode: screen;
+  background: radial-gradient(
+    150px circle at var(--mx, 50%) var(--my, 40%),
+    rgba(255, 236, 190, 0.5),
+    rgba(240, 214, 164, 0.14) 55%,
+    transparent 100%
+  );
+}
+[data-focus="object"] .hero-object__shine {
+  opacity: 1;
+}
+[data-focus="object"] .hero-object__img {
+  filter: brightness(1.08) contrast(1.05) drop-shadow(0 0 28px rgba(240, 214, 164, 0.28))
+    drop-shadow(0 34px 44px rgba(0, 0, 0, 0.6));
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-focus="object"] .hero-object__lift {
+    transform: scale(var(--lift));
+  }
+}
+[data-focus="object"] [data-opening="text"] {
+  filter: blur(5px) brightness(0.55);
+}
+/* filter only, so this never fights the opening's own opacity reveal */
+[data-opening="text"] {
+  transition: filter 0.5s ease;
+}
+/* The pointer light would fight the object's own highlight. */
+[data-focus="object"] .cursor-light {
+  opacity: 0 !important;
+}
+
+/* The idle viewfinder on /scan: a faint line sweeping the frame. */
+@media (prefers-reduced-motion: no-preference) {
+  .scan-line {
+    animation: scan-sweep 3.6s ease-in-out infinite;
+  }
+}
+@keyframes scan-sweep {
+  0%,
+  100% {
+    top: 12%;
+  }
+  50% {
+    top: 88%;
   }
 }

@@ -23,7 +23,7 @@ export async function GET(request: Request) {
 
   const review = await prisma.review.findUnique({
     where: { userId_exhibitId: { userId: viewer.user.id, exhibitId } },
-    select: { id: true, rating: true, body: true, createdAt: true },
+    select: { id: true, rating: true, body: true, createdAt: true, status: true },
   });
 
   return NextResponse.json({ review });

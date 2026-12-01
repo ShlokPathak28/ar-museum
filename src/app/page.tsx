@@ -2,11 +2,15 @@ import Image from "next/image";
 import Link from "next/link";
 
 import ExhibitCard from "@/components/exhibit/ExhibitCard";
-import GalleryDoors from "@/components/site/GalleryDoors";
+import ModeIcon from "@/components/site/ModeIcon";
+import PointCloudOpening from "@/components/site/PointCloudOpening";
+import HeroObject from "@/components/site/HeroObject";
+import CursorLight from "@/components/site/CursorLight";
 import SiteFooter from "@/components/site/SiteFooter";
 import SiteHeader from "@/components/site/SiteHeader";
 import { accentForTags } from "@/lib/accent";
 import { prisma } from "@/lib/db";
+import { sortRoomsByFloor } from "@/lib/floor";
 
 // Revalidate the landing page every minute (ISR demo).
 export const revalidate = 60;
@@ -32,7 +36,7 @@ const MODES = [
 const pad = (value: number) => String(value).padStart(2, "0");
 
 export default async function HomePage() {
-  const [exhibits, rooms] = await Promise.all([
+  const [exhibits, roomRows] = await Promise.all([
     prisma.exhibit.findMany({
       where: { status: "PUBLISHED" },
       orderBy: { code: "asc" },
@@ -46,14 +50,18 @@ export default async function HomePage() {
     }),
   ]);
 
+  const rooms = sortRoomsByFloor(roomRows);
   const lead = exhibits.find((exhibit) => exhibit.code === "BH02") ?? exhibits[0];
+  // Background-removed photograph for the lead object, so it stands in the light with
+  // no photo backdrop. Other leads fall back to the masked photograph.
+  const cutout = lead?.code === "BH02" ? "/images/exhibits/bidri-hookah-base-cutout.webp" : null;
   const strip = exhibits.filter((exhibit) => exhibit.id !== lead?.id).slice(0, 3);
   const modelCount = exhibits.filter((exhibit) => exhibit.modelUrl).length;
 
   return (
     <>
       <SiteHeader />
-      <GalleryDoors />
+      <PointCloudOpening />
 
       <main id="main" tabIndex={-1}>
         {/* The hall. One object under one light, the rest of the room in shadow. */}
@@ -66,9 +74,11 @@ export default async function HomePage() {
             aria-hidden
             className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-vault to-transparent"
           />
+          <CursorLight />
 
-          <div className="relative z-[2] mx-auto grid w-full max-w-6xl gap-16 px-5 pb-20 pt-16 sm:px-8 lg:grid-cols-[1.06fr_0.94fr] lg:items-center lg:gap-14 lg:pb-28 lg:pt-24">
-            <div>
+          <div className="relative z-[2] mx-auto grid w-full max-w-6xl gap-16 px-5 pb-16 pt-10 sm:px-8 lg:grid-cols-[1.06fr_0.94fr] lg:items-stretch lg:gap-14 lg:pb-12 lg:pt-8">
+            <div data-opening="text" className="lg:flex lg:flex-col">
+              <div className="lg:my-auto">
               <p className="font-mono text-[10px] uppercase tracking-[0.28em] text-brass-light">
                 Gallery 01 · Ground floor · Now on view
               </p>
@@ -94,19 +104,33 @@ export default async function HomePage() {
                 </Link>
                 <Link
                   href="/scan"
-                  className="group inline-flex items-center gap-3 text-[13px] text-chalk/60 transition-colors hover:text-chalk"
+                  className="group inline-flex items-center gap-3 border border-chalk/25 px-6 py-3.5 text-[13px] font-medium text-chalk transition-colors hover:border-brass-light hover:bg-brass-light/10 hover:text-brass-pale"
                 >
-                  Scan a marker
-                  <span
+                  <svg
                     aria-hidden
-                    className="h-px w-7 bg-chalk/30 transition-[width] duration-300 group-hover:w-12 group-hover:bg-brass-light"
-                  />
+                    viewBox="0 0 24 24"
+                    className="h-[18px] w-[18px] shrink-0 text-brass-light transition-transform duration-300 group-hover:scale-110"
+                  >
+                    <path
+                      d="M3 9V3h6M15 3h6v6M21 15v6h-6M9 21H3v-6"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="1.8"
+                    />
+                    <rect x="9.5" y="9.5" width="5" height="5" fill="currentColor" />
+                  </svg>
+                  Scan a marker
                 </Link>
               </div>
 
-              <dl className="mt-14 grid max-w-md grid-cols-3 gap-6 border-t border-chalk/15 pt-6">
+              <p className="mt-6 max-w-sm text-[13px] leading-relaxed text-chalk/55">
+                No app to install. Your phone&rsquo;s camera is enough to open an object.
+              </p>
+              </div>
+
+              <dl className="mt-14 grid max-w-md grid-cols-3 gap-6 border-t border-chalk/15 pt-6 lg:min-h-[7.25rem]">
                 <div>
-                  <dt className="font-mono text-[9px] uppercase tracking-[0.22em] text-chalk/50">
+                  <dt className="font-mono text-[10.5px] uppercase tracking-[0.22em] text-chalk/50">
                     Objects
                   </dt>
                   <dd className="mt-2 font-serif text-3xl leading-none">
@@ -114,13 +138,13 @@ export default async function HomePage() {
                   </dd>
                 </div>
                 <div>
-                  <dt className="font-mono text-[9px] uppercase tracking-[0.22em] text-chalk/50">
+                  <dt className="font-mono text-[10.5px] uppercase tracking-[0.22em] text-chalk/50">
                     Rooms
                   </dt>
                   <dd className="mt-2 font-serif text-3xl leading-none">{pad(rooms.length)}</dd>
                 </div>
                 <div>
-                  <dt className="font-mono text-[9px] uppercase tracking-[0.22em] text-chalk/50">
+                  <dt className="font-mono text-[10.5px] uppercase tracking-[0.22em] text-chalk/50">
                     Models
                   </dt>
                   <dd className="mt-2 font-serif text-3xl leading-none">{pad(modelCount)}</dd>
@@ -129,12 +153,15 @@ export default async function HomePage() {
             </div>
 
             {lead ? (
-              <figure className="relative mx-auto w-full max-w-[27rem] lg:max-w-none">
-                <div className="relative aspect-[4/5] overflow-hidden">
+              <figure className="relative mx-auto flex w-full max-w-[27rem] flex-col lg:ml-auto lg:mr-0 lg:max-w-[30rem] lg:justify-end">
+                <div data-opening="slot" className="relative aspect-[4/5] overflow-hidden lg:aspect-[6/7]">
                   <div
                     aria-hidden
                     className="absolute inset-0 bg-[radial-gradient(50%_45%_at_50%_42%,rgba(240,214,164,0.3),rgba(240,214,164,0.05)_56%,transparent_76%)]"
                   />
+                  {cutout ? (
+                    <HeroObject src={cutout} alt={lead.title} />
+                  ) : (
                   <Image
                     src={lead.heroImage}
                     alt={lead.title}
@@ -151,27 +178,42 @@ export default async function HomePage() {
                         "radial-gradient(72% 68% at 50% 46%, #000 36%, transparent 76%)",
                     }}
                   />
+                  )}
                   <div
                     aria-hidden
                     className="absolute bottom-[15%] left-1/2 h-px w-[62%] -translate-x-1/2 bg-gradient-to-r from-transparent via-brass-light/50 to-transparent"
                   />
                 </div>
 
-                <figcaption className="relative -mt-10 ml-0 w-[88%] border-t-2 border-brass bg-chalk p-5 text-ink shadow-[0_36px_90px_-30px_rgba(0,0,0,0.9)] sm:p-6">
-                  <div className="flex items-baseline justify-between gap-4 border-b border-ink/15 pb-3">
-                    <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-oxblood">
-                      {lead.code}
-                    </p>
-                    <p className="font-mono text-[9px] uppercase tracking-[0.16em] text-ink-soft">
-                      {lead.era}
-                    </p>
-                  </div>
-                  <p className="mt-3 font-serif text-2xl leading-tight tracking-tight">
+                <figcaption data-opening="text" className="relative -mt-6 sm:-mt-8">
+                  <p className="text-center font-serif text-[clamp(1.6rem,2.6vw,2.1rem)] leading-tight tracking-tight">
                     {lead.title}
                   </p>
-                  <p className="mt-1.5 text-[13px] text-ink-soft">
-                    {lead.room.name} · {lead.room.floor}
-                  </p>
+                  <dl className="mt-6 grid grid-cols-[5.25rem_1.25fr_1fr] gap-6 border-t border-chalk/15 pt-6 lg:min-h-[7.25rem]">
+                    <div>
+                      <dt className="font-mono text-[10.5px] uppercase tracking-[0.22em] text-chalk/50">
+                        Code
+                      </dt>
+                      <dd className="mt-2 font-serif text-3xl leading-none">{lead.code}</dd>
+                    </div>
+                    <div>
+                      <dt className="font-mono text-[10.5px] uppercase tracking-[0.22em] text-chalk/50">
+                        Era
+                      </dt>
+                      <dd className="mt-2 font-serif text-[1.15rem] leading-tight">{lead.era}</dd>
+                    </div>
+                    <div>
+                      <dt className="font-mono text-[10.5px] uppercase tracking-[0.22em] text-chalk/50">
+                        Room
+                      </dt>
+                      <dd className="mt-2 font-serif text-[1.15rem] leading-tight">
+                        {lead.room.name}
+                        <span className="mt-1 block text-[12px] font-sans text-chalk/50">
+                          {lead.room.floor}
+                        </span>
+                      </dd>
+                    </div>
+                  </dl>
                 </figcaption>
               </figure>
             ) : null}
@@ -180,7 +222,7 @@ export default async function HomePage() {
 
         {/* The reading room. Cool plaster after the dark hall. */}
         <section className="mx-auto w-full max-w-6xl px-5 py-20 sm:px-8">
-          <div className="grid gap-12 lg:grid-cols-[0.72fr_1.28fr] lg:gap-16">
+          <div className="grid gap-12 lg:grid-cols-[0.6fr_1.4fr] lg:gap-16">
             <div>
               <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-oxblood">
                 The guide
@@ -202,10 +244,11 @@ export default async function HomePage() {
                     index < MODES.length - 1 ? "sm:pr-8" : ""
                   }`}
                 >
-                  <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-ink-soft">
+                  <ModeIcon mode={mode.label} />
+                  <p className="mt-4 font-mono text-[10px] uppercase tracking-[0.2em] text-ink-soft">
                     {mode.label}
                   </p>
-                  <h3 className="mt-4 font-serif text-[2rem] leading-[0.98] tracking-tight">
+                  <h3 className="mt-5 text-balance font-serif text-[clamp(1.6rem,2.3vw,2rem)] leading-[0.98] tracking-tight">
                     {mode.verb}
                   </h3>
                   <p className="mt-4 max-w-[15rem] text-sm leading-relaxed text-ink-soft">
@@ -289,19 +332,19 @@ export default async function HomePage() {
                         aria-hidden
                         className="absolute inset-0 bg-gradient-to-t from-vault via-vault/10 to-transparent"
                       />
-                      <span className="absolute right-4 top-4 border border-chalk/30 px-2 py-1 font-mono text-[9px] uppercase tracking-[0.2em] text-chalk/70">
+                      <span className="absolute right-4 top-4 border border-chalk/30 px-2 py-1 font-mono text-[10.5px] uppercase tracking-[0.2em] text-chalk/70">
                         360°
                       </span>
                       <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-5">
                         <div>
-                          <p className="font-mono text-[9px] uppercase tracking-[0.2em] text-brass-light">
+                          <p className="font-mono text-[10.5px] uppercase tracking-[0.2em] text-brass-light">
                             {room.floor}
                           </p>
                           <h3 className="mt-1 font-serif text-3xl tracking-tight">
                             {room.name}
                           </h3>
                         </div>
-                        <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-chalk/50">
+                        <span className="shrink-0 whitespace-nowrap font-mono text-[10.5px] uppercase tracking-[0.14em] text-chalk/50">
                           {room._count.exhibits} objects
                         </span>
                       </div>
@@ -316,7 +359,7 @@ export default async function HomePage() {
           </div>
         </section>
       </main>
-      <SiteFooter />
+      <SiteFooter hideCta />
     </>
   );
 }

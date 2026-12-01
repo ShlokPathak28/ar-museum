@@ -45,9 +45,10 @@ export default async function MarkersPage() {
 
   return (
     <>
-      <SiteHeader back={{ href: "/exhibits", label: "Collection" }} />
+      <SiteHeader />
       <div className="print:hidden">
         <PageMasthead
+          back={{ href: "/exhibits", label: "Collection" }}
           eyebrow={`${cards.length} cards · A6`}
           title="Marker cards"
           lede="Print these on A6 card and set each one beside its object. Scanning the code opens the exhibit, and the code is printed large enough to type if the camera is refused."
@@ -115,7 +116,7 @@ export default async function MarkersPage() {
           ))}
         </div>
       </main>
-      <SiteFooter />
+      <SiteFooter hideCta />
     </>
   );
 }

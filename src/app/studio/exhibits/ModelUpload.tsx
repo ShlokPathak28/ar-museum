@@ -240,7 +240,7 @@ export default function ModelUpload({
                   setStored(null);
                   setNotice(null);
                 }}
-                className="font-mono text-[10px] uppercase tracking-widest text-oxblood underline decoration-oxblood/30 underline-offset-2"
+                className="font-mono text-[10.5px] uppercase tracking-widest text-oxblood underline decoration-oxblood/30 underline-offset-2"
               >
                 Detach — deletes the stored file on save
               </button>

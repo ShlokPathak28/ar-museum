@@ -32,7 +32,11 @@ export async function GET(
   });
 
   if (!exhibit || exhibit.status !== "PUBLISHED") {
-    return NextResponse.redirect(new URL("/exhibits", origin));
+    // Land on /scan, where a visitor can retype the code, and say which code
+    // failed. The old redirect to /exhibits left them on a list with no clue.
+    const retry = new URL("/scan", origin);
+    retry.searchParams.set("unknown", code.slice(0, 12));
+    return NextResponse.redirect(retry);
   }
 
   const deviceId = request.cookies.get(DEVICE_COOKIE)?.value ?? randomUUID();
@@ -55,8 +59,17 @@ export async function GET(
     await prisma.stamp.upsert({
       where: { deviceId_exhibitId: { deviceId, exhibitId: exhibit.id } },
       create: { deviceId, exhibitId: exhibit.id, userId },
-      update: userId ? { userId } : {},
+      update: {},
     });
+
+    // Only claim an unowned stamp: one another account already holds stays
+    // with that account, matching claimDeviceStamps.
+    if (userId) {
+      await prisma.stamp.updateMany({
+        where: { deviceId, exhibitId: exhibit.id, userId: null },
+        data: { userId },
+      });
+    }
   } catch (error) {
     console.error("Could not record stamp", error);
   }
@@ -67,6 +80,9 @@ export async function GET(
   response.cookies.set(DEVICE_COOKIE, deviceId, {
     httpOnly: true,
     sameSite: "lax",
+    // Follow the scheme the visitor used: a browser drops a Secure cookie set
+    // over plain HTTP (a LAN test of a production build), and stamps would never stick.
+    secure: origin.startsWith("https:"),
     maxAge: 60 * 60 * 24 * 365,
     path: "/",
   });

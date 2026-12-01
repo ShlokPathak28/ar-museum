@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
+import { requireAdmin } from "@/lib/admin";
 import { prisma } from "@/lib/db";
 import { formatDate } from "@/lib/format-date";
 
@@ -20,6 +21,10 @@ const STATS = [
 ] as const;
 
 export default async function StudioPage() {
+  // The layout's check does not run on every client-side navigation, so each
+  // page guards its own data.
+  await requireAdmin();
+
   const [published, drafts, rooms, visibleReviews, hiddenReviews, stamps, recentReviews, draftList] =
     await Promise.all([
       prisma.exhibit.count({ where: { status: "PUBLISHED" } }),
@@ -57,7 +62,7 @@ export default async function StudioPage() {
     <main id="main" tabIndex={-1} className="mx-auto w-full max-w-6xl px-5 pb-24 pt-10 sm:px-8">
       <div className="flex flex-wrap items-end justify-between gap-4 border-b border-ink/15 pb-5">
         <div>
-          <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-oxblood">
+          <p className="font-mono text-[10.5px] uppercase tracking-[0.22em] text-oxblood">
             {rooms} rooms · {published + drafts} objects
           </p>
           <h1 className="mt-2 font-serif text-4xl tracking-tight">The museum office</h1>
@@ -93,7 +98,7 @@ export default async function StudioPage() {
       <dl className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
         {STATS.map((stat) => (
           <div key={stat.key} className="border border-ink/12 bg-paper p-4">
-            <dt className="font-mono text-[10px] uppercase tracking-[0.2em] text-ink-soft">
+            <dt className="font-mono text-[10.5px] uppercase tracking-[0.2em] text-ink-soft">
               {stat.label}
             </dt>
             <dd className="mt-2 flex items-baseline justify-between gap-2">
@@ -102,7 +107,7 @@ export default async function StudioPage() {
               </span>
               <Link
                 href={stat.href}
-                className="font-mono text-[10px] uppercase tracking-[0.14em] text-oxblood hover:underline"
+                className="font-mono text-[10.5px] uppercase tracking-[0.14em] text-oxblood hover:underline"
               >
                 Open
               </Link>
@@ -119,7 +124,7 @@ export default async function StudioPage() {
             </h2>
             <Link
               href="/studio/exhibits?status=DRAFT"
-              className="font-mono text-[10px] uppercase tracking-[0.14em] text-oxblood hover:underline"
+              className="font-mono text-[10.5px] uppercase tracking-[0.14em] text-oxblood hover:underline"
             >
               All drafts
             </Link>
@@ -140,7 +145,7 @@ export default async function StudioPage() {
                     >
                       {exhibit.title}
                     </Link>
-                    <p className="mt-0.5 font-mono text-[10px] uppercase tracking-[0.16em] text-ink-soft">
+                    <p className="mt-0.5 font-mono text-[10.5px] uppercase tracking-[0.16em] text-ink-soft">
                       {exhibit.code} · edited {formatDate(exhibit.updatedAt)}
                     </p>
                   </div>
@@ -163,7 +168,7 @@ export default async function StudioPage() {
             </h2>
             <Link
               href="/studio/reviews"
-              className="font-mono text-[10px] uppercase tracking-[0.14em] text-oxblood hover:underline"
+              className="font-mono text-[10.5px] uppercase tracking-[0.14em] text-oxblood hover:underline"
             >
               Moderate
             </Link>
@@ -185,7 +190,7 @@ export default async function StudioPage() {
                       {review.exhibit.title}
                     </Link>
                     <span
-                      className={`font-mono text-[9px] uppercase tracking-[0.16em] ${
+                      className={`font-mono text-[10.5px] uppercase tracking-[0.16em] ${
                         review.status === "HIDDEN" ? "text-rust" : "text-ink-soft"
                       }`}
                     >
@@ -195,7 +200,7 @@ export default async function StudioPage() {
                   <p className="mt-1 line-clamp-2 text-sm leading-relaxed text-ink-soft">
                     {review.body}
                   </p>
-                  <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.16em] text-ink-soft">
+                  <p className="mt-1 font-mono text-[10.5px] uppercase tracking-[0.16em] text-ink-soft">
                     {review.user.name} · {formatDate(review.createdAt)} · {review.rating}/5
                   </p>
                 </li>

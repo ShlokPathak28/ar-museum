@@ -44,7 +44,7 @@ export default function RegisterForm({ next }: { next: string }) {
       <div>
         <label
           htmlFor="name"
-          className="font-mono text-[11px] uppercase tracking-[0.2em] text-ink-soft"
+          className="font-mono text-[10.5px] uppercase tracking-[0.2em] text-ink-soft"
         >
           Name
         </label>
@@ -56,14 +56,14 @@ export default function RegisterForm({ next }: { next: string }) {
           required
           value={name}
           onChange={(event) => setName(event.target.value)}
-          className="mt-1.5 w-full border border-ink/15 bg-paper px-3 py-2 text-sm outline-none focus-visible:border-oxblood"
+          className="mt-1.5 w-full border border-ink/20 bg-chalk px-3.5 py-3 text-[15px] outline-none transition-colors focus-visible:border-oxblood focus-visible:bg-paper"
         />
       </div>
 
       <div>
         <label
           htmlFor="email"
-          className="font-mono text-[11px] uppercase tracking-[0.2em] text-ink-soft"
+          className="font-mono text-[10.5px] uppercase tracking-[0.2em] text-ink-soft"
         >
           Email
         </label>
@@ -75,14 +75,14 @@ export default function RegisterForm({ next }: { next: string }) {
           required
           value={email}
           onChange={(event) => setEmail(event.target.value)}
-          className="mt-1.5 w-full border border-ink/15 bg-paper px-3 py-2 text-sm outline-none focus-visible:border-oxblood"
+          className="mt-1.5 w-full border border-ink/20 bg-chalk px-3.5 py-3 text-[15px] outline-none transition-colors focus-visible:border-oxblood focus-visible:bg-paper"
         />
       </div>
 
       <div>
         <label
           htmlFor="password"
-          className="font-mono text-[11px] uppercase tracking-[0.2em] text-ink-soft"
+          className="font-mono text-[10.5px] uppercase tracking-[0.2em] text-ink-soft"
         >
           Password
         </label>
@@ -95,7 +95,7 @@ export default function RegisterForm({ next }: { next: string }) {
           minLength={MIN_PASSWORD}
           value={password}
           onChange={(event) => setPassword(event.target.value)}
-          className="mt-1.5 w-full border border-ink/15 bg-paper px-3 py-2 text-sm outline-none focus-visible:border-oxblood"
+          className="mt-1.5 w-full border border-ink/20 bg-chalk px-3.5 py-3 text-[15px] outline-none transition-colors focus-visible:border-oxblood focus-visible:bg-paper"
         />
         <p className="mt-1.5 text-xs text-ink-soft">At least {MIN_PASSWORD} characters.</p>
       </div>
@@ -109,7 +109,7 @@ export default function RegisterForm({ next }: { next: string }) {
       <button
         type="submit"
         disabled={pending}
-        className="w-full bg-ink px-4 py-2.5 text-sm font-medium text-paper disabled:opacity-60"
+        className="w-full bg-ink px-4 py-3 text-sm font-medium text-paper transition-colors hover:bg-oxblood disabled:opacity-60"
       >
         {pending ? "Creating account…" : "Create account"}
       </button>

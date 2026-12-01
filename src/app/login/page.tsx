@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 
 import PageMasthead from "@/components/site/PageMasthead";
+import AuthShell from "@/components/site/AuthShell";
 import SiteFooter from "@/components/site/SiteFooter";
 import SiteHeader from "@/components/site/SiteHeader";
 import { safeNextPath } from "@/lib/next-path";
@@ -32,12 +33,10 @@ export default async function LoginPage({ searchParams }: Props) {
         lede="Sign in to keep your stamps and to review the exhibits you have visited. Browsing, 3D and AR never need an account."
       />
 
-      <main id="main" tabIndex={-1} className="mx-auto w-full max-w-md px-5 py-12 sm:px-8">
-        <div className="border border-ink/12 bg-paper p-6">
-          <LoginForm next={next} />
-        </div>
-      </main>
-      <SiteFooter />
+      <AuthShell heading="Sign in">
+        <LoginForm next={next} />
+      </AuthShell>
+      <SiteFooter hideCta />
     </>
   );
 }

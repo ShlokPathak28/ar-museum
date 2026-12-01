@@ -48,7 +48,7 @@ export default function ModerationButtons({ id, status }: Props) {
         type="button"
         disabled={pending}
         onClick={onDelete}
-        className="font-mono text-[10px] uppercase tracking-[0.16em] text-ink-soft hover:text-rust disabled:opacity-50"
+        className="font-mono text-[10.5px] uppercase tracking-[0.16em] text-ink-soft hover:text-rust disabled:opacity-50"
       >
         Delete
       </button>

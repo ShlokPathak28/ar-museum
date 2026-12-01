@@ -50,12 +50,12 @@ export default function ExhibitViewer({
   return (
     <section className="mt-8">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="inline-flex border border-ink/15 bg-paper" role="group" aria-label="Viewer mode">
+        <div className="inline-flex border border-ink/20 bg-paper" role="group" aria-label="Viewer mode">
           <button
             type="button"
             aria-pressed={tab === "object"}
             onClick={() => setTab("object")}
-            className={`px-3.5 py-1.5 text-sm transition-colors ${
+            className={`px-4 py-2 text-sm font-medium transition-colors ${
               tab === "object" ? "bg-ink text-paper" : "text-ink-soft hover:text-ink"
             }`}
           >
@@ -65,7 +65,7 @@ export default function ExhibitViewer({
             type="button"
             aria-pressed={tab === "reconstruction"}
             onClick={() => setTab("reconstruction")}
-            className={`px-3.5 py-1.5 text-sm transition-colors ${
+            className={`px-4 py-2 text-sm font-medium transition-colors ${
               tab === "reconstruction" ? "bg-ink text-paper" : "text-ink-soft hover:text-ink"
             }`}
           >
@@ -116,6 +116,12 @@ export default function ExhibitViewer({
           aria-hidden
           className="pointer-events-none absolute inset-0 shadow-[inset_0_0_120px_28px_rgba(0,0,0,0.55)]"
         />
+        <p
+          aria-hidden
+          className="pointer-events-none absolute bottom-3 left-4 font-mono text-[10.5px] uppercase tracking-[0.18em] text-chalk/55"
+        >
+          Drag to turn · pinch to zoom
+        </p>
       </div>
 
       {tab === "reconstruction" ? (

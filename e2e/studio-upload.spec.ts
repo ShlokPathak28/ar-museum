@@ -67,7 +67,8 @@ test("an admin uploads a model, the exhibit serves it, and detaching deletes it"
 
   expect(response.status()).toBe(200);
   expect(response.headers()["content-type"]).toBe("model/gltf-binary");
-  expect(response.headers()["cache-control"]).toContain("immutable");
+  // The fixture is a draft, so its bytes must stay out of shared caches.
+  expect(response.headers()["cache-control"]).toBe("private, no-store");
   expect((await response.body()).byteLength).toBe(GLB.byteLength);
 
   // Detaching clears the field; saving deletes the row behind it.

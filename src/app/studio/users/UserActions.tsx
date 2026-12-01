@@ -65,7 +65,7 @@ export default function UserActions({ id, name, email, role, isSelf, isLastAdmin
 
   if (isSelf) {
     return (
-      <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-ink-soft">
+      <span className="font-mono text-[10.5px] uppercase tracking-[0.14em] text-ink-soft">
         This is you
       </span>
     );
@@ -93,7 +93,7 @@ export default function UserActions({ id, name, email, role, isSelf, isLastAdmin
         disabled={pending || locked}
         title={lockReason}
         aria-label={`Delete ${name}`}
-        className="font-mono text-[10px] uppercase tracking-widest text-rust hover:underline disabled:cursor-not-allowed disabled:opacity-40"
+        className="font-mono text-[10.5px] uppercase tracking-widest text-rust hover:underline disabled:cursor-not-allowed disabled:opacity-40"
       >
         {pending ? "Working…" : "Delete"}
       </button>

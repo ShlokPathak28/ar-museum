@@ -4,10 +4,12 @@ import { notFound } from "next/navigation";
 import ExhibitCard from "@/components/exhibit/ExhibitCard";
 import RoomStage from "@/components/room/RoomStage";
 import PageMasthead from "@/components/site/PageMasthead";
+import PagerNav from "@/components/site/PagerNav";
 import SiteFooter from "@/components/site/SiteFooter";
 import SiteHeader from "@/components/site/SiteHeader";
 import { accentForTags } from "@/lib/accent";
 import { prisma } from "@/lib/db";
+import { sortRoomsByFloor } from "@/lib/floor";
 import { ROOM_MARKERS } from "@/lib/room-markers";
 import { absoluteUrl, siteName } from "@/lib/site";
 
@@ -47,17 +49,26 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function RoomPage({ params }: Props) {
   const { slug } = await params;
 
-  const room = await prisma.room.findUnique({
-    where: { slug },
-    include: {
-      exhibits: {
-        where: { status: "PUBLISHED" },
-        orderBy: { code: "asc" },
+  const [room, allRooms] = await Promise.all([
+    prisma.room.findUnique({
+      where: { slug },
+      include: {
+        exhibits: {
+          where: { status: "PUBLISHED" },
+          orderBy: { code: "asc" },
+        },
       },
-    },
-  });
+    }),
+    prisma.room.findMany({ select: { slug: true, name: true, floor: true } }),
+  ]);
 
   if (!room) notFound();
+
+  // The neighbours in walking order (ground floor first), for the pager below.
+  const walk = sortRoomsByFloor(allRooms);
+  const at = walk.findIndex((entry) => entry.slug === room.slug);
+  const previousRoom = at > 0 ? walk[at - 1] : null;
+  const nextRoom = at >= 0 && at < walk.length - 1 ? walk[at + 1] : null;
 
   // Markers exist for every exhibit in the room's marker table; an unpublished
   // object drops out without leaving a dead link.
@@ -81,8 +92,9 @@ export default async function RoomPage({ params }: Props) {
 
   return (
     <>
-      <SiteHeader back={{ href: "/rooms", label: "Rooms" }} />
+      <SiteHeader />
       <PageMasthead
+        back={{ href: "/rooms", label: "Rooms" }}
         eyebrow={`${room.floor} · ${room.exhibits.length} ${
           room.exhibits.length === 1 ? "object" : "objects"
         }`}
@@ -99,7 +111,7 @@ export default async function RoomPage({ params }: Props) {
                 alt={`360° panorama of ${room.name}`}
                 hotspots={hotspots}
               />
-              <p className="mt-3 flex flex-wrap justify-between gap-2 border-t border-ink/10 pt-3 text-[11px] leading-relaxed text-ink-soft">
+              <p className="mt-3 flex flex-wrap justify-between gap-2 border-t border-ink/10 pt-3 text-xs leading-relaxed text-ink-soft">
                 <span>Drag to look. Tap a marker to open the object.</span>
                 <span>Panorama: {credit ?? "Dharohar"}</span>
               </p>
@@ -116,12 +128,20 @@ export default async function RoomPage({ params }: Props) {
           )}
         </div>
 
-        <section aria-labelledby="room-exhibits" className="mt-14 border-t border-ink/10 pt-8">
-          <div className="flex flex-wrap items-baseline justify-between gap-3">
-            <h2 id="room-exhibits" className="font-serif text-2xl tracking-tight">
-              In this room
-            </h2>
-            <span className="font-mono text-[11px] uppercase tracking-widest text-ink-soft">
+        <section aria-labelledby="room-exhibits" className="mt-16">
+          <div className="flex flex-wrap items-end justify-between gap-3">
+            <div>
+              <p className="font-mono text-[10.5px] uppercase tracking-[0.22em] text-oxblood">
+                On these walls
+              </p>
+              <h2
+                id="room-exhibits"
+                className="mt-3 font-serif text-[clamp(1.8rem,3vw,2.4rem)] tracking-tight"
+              >
+                In this room
+              </h2>
+            </div>
+            <span className="font-mono text-[10.5px] uppercase tracking-[0.18em] text-ink-soft">
               {room.exhibits.length} {room.exhibits.length === 1 ? "object" : "objects"}
             </span>
           </div>
@@ -131,7 +151,7 @@ export default async function RoomPage({ params }: Props) {
               Nothing published in this room yet.
             </p>
           ) : (
-            <ul className="exhibit-grid mt-6 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+            <ul className="exhibit-grid mt-8 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
               {room.exhibits.map((exhibit) => (
                 <li key={exhibit.id}>
                   <ExhibitCard
@@ -153,6 +173,20 @@ export default async function RoomPage({ params }: Props) {
             </ul>
           )}
         </section>
+
+        <PagerNav
+          label="More rooms"
+          previous={
+            previousRoom
+              ? { href: `/rooms/${previousRoom.slug}`, kicker: `Previous room · ${previousRoom.floor}`, title: previousRoom.name }
+              : null
+          }
+          next={
+            nextRoom
+              ? { href: `/rooms/${nextRoom.slug}`, kicker: `Next room · ${nextRoom.floor}`, title: nextRoom.name }
+              : null
+          }
+        />
       </main>
       <SiteFooter />
     </>

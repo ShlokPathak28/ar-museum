@@ -106,7 +106,7 @@ export default function PanoramaUpload({ roomId, onUploaded }: Props) {
           className="block w-full max-w-xs text-sm file:mr-3 file:border file:border-ink/20 file:bg-paper file:px-3 file:py-1.5 file:text-sm file:font-medium hover:file:border-ink/50"
         />
         {pending && selected ? (
-          <span role="status" className="font-mono text-[10px] uppercase tracking-[0.16em] text-ink-soft">
+          <span role="status" className="font-mono text-[10.5px] uppercase tracking-[0.16em] text-ink-soft">
             Sending {formatBytes(selected.size)}… {seconds} s
           </span>
         ) : null}

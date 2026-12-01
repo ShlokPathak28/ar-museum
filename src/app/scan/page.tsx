@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 
 import PageMasthead from "@/components/site/PageMasthead";
 import SiteFooter from "@/components/site/SiteFooter";
@@ -6,6 +7,7 @@ import SiteHeader from "@/components/site/SiteHeader";
 import { prisma } from "@/lib/db";
 
 import ScanPanel from "./ScanPanel";
+import UnknownCodeNotice from "./UnknownCodeNotice";
 
 export const revalidate = 60;
 
@@ -50,34 +52,51 @@ export default async function ScanPage() {
         lede="The QR is the front door. Point the camera at a card and the exhibit opens by itself; if the camera is unavailable, the short code does the same job."
       />
 
-      <main id="main" tabIndex={-1} className="mx-auto w-full max-w-4xl px-5 pb-24 sm:px-8">
+      <main id="main" tabIndex={-1} className="mx-auto w-full max-w-6xl px-5 pb-24 sm:px-8">
+        <Suspense fallback={null}>
+          <UnknownCodeNotice />
+        </Suspense>
         <ScanPanel codes={exhibits} />
 
-        <section aria-labelledby="how-heading" className="mt-16 border-t border-ink/10 pt-8">
-          <h2 id="how-heading" className="font-serif text-2xl tracking-tight">
+        <section aria-labelledby="how-heading" className="mt-20">
+          <p className="font-mono text-[10.5px] uppercase tracking-[0.22em] text-oxblood">
+            Three steps
+          </p>
+          <h2 id="how-heading" className="mt-3 font-serif text-[clamp(1.8rem,3vw,2.4rem)] tracking-tight">
             How the entry works
           </h2>
-          <ol className="mt-6 grid gap-4 sm:grid-cols-3">
-            {STEPS.map((item) => (
-              <li key={item.step} className="border border-ink/10 bg-paper p-5">
-                <span className="font-mono text-[11px] tracking-[0.2em] text-oxblood">
+          <ol className="mt-8 grid gap-10 sm:grid-cols-3 sm:gap-0">
+            {STEPS.map((item, index) => (
+              <li
+                key={item.step}
+                className={`relative border-t-2 border-ink/15 pt-6 ${
+                  index > 0 ? "sm:pl-8" : ""
+                } ${index < STEPS.length - 1 ? "sm:pr-8" : ""}`}
+              >
+                {/* a brass tick on the rule marks where each step begins */}
+                <span
+                  aria-hidden
+                  className={`absolute -top-[2px] h-[2px] w-10 bg-brass ${index > 0 ? "sm:left-8" : "left-0"}`}
+                />
+                <span className="font-serif text-5xl leading-none tracking-tight text-brass">
                   {item.step}
                 </span>
-                <h3 className="mt-2 font-medium">{item.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-ink-soft">{item.body}</p>
+                <h3 className="mt-5 font-serif text-2xl leading-tight tracking-tight">
+                  {item.title}
+                </h3>
+                <p className="mt-3 max-w-[18rem] text-sm leading-relaxed text-ink-soft">
+                  {item.body}
+                </p>
               </li>
             ))}
           </ol>
-          <p className="mt-6 text-sm leading-relaxed text-ink-soft">
-            Camera access requires a secure context — HTTPS in production, or{" "}
-            <code className="rounded bg-chalk-deep px-1.5 py-0.5 font-mono text-xs">
-              npm run dev:https
-            </code>{" "}
-            locally. The code path works everywhere.
+          <p className="mt-10 max-w-xl text-sm leading-relaxed text-ink-soft">
+            The camera needs a secure (HTTPS) connection. If it will not start, the short code
+            works everywhere.
           </p>
         </section>
       </main>
-      <SiteFooter />
+      <SiteFooter hideScanCta />
     </>
   );
 }

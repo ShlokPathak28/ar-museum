@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import type { ReactNode } from "react";
 
+import BracketMark from "@/components/site/BracketMark";
 import SignOutButton from "@/components/ui/SignOutButton";
 import { requireAdmin } from "@/lib/admin";
 
@@ -33,25 +34,28 @@ export default async function StudioLayout({ children }: { children: ReactNode }
 
       <header className="border-b border-chalk/10 bg-vault text-chalk">
         <div className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-x-6 gap-y-2 px-5 py-3.5 sm:px-8">
-          <div className="flex min-w-0 items-baseline gap-3">
-            <Link href="/studio" className="font-serif text-[20px] leading-none tracking-tight">
-              Dharohar <span className="text-brass-light">Studio</span>
+          <div className="flex min-w-0 items-center gap-4">
+            <Link href="/studio" className="flex items-center gap-2.5">
+              <BracketMark />
+              <span className="font-serif text-[30px] leading-none tracking-tight">Dharohar</span>
+              <span className="border border-brass-light/60 px-2 py-1 font-mono text-[10.5px] uppercase leading-none tracking-[0.2em] text-brass-light">
+                Studio
+              </span>
             </Link>
-            <span aria-hidden className="hidden h-3 w-px bg-chalk/15 sm:block" />
-            <span className="hidden text-[11px] uppercase tracking-[0.14em] text-chalk/50 sm:block">
+            <span className="hidden text-[11px] uppercase tracking-[0.14em] text-chalk/50 lg:block">
               {viewer.user.name}
             </span>
           </div>
 
-          <nav aria-label="Studio" className="flex items-center gap-3 sm:gap-6">
+          <nav aria-label="Studio" className="flex flex-wrap items-center gap-x-5 gap-y-2 sm:gap-x-7">
             <StudioNav />
             <Link
               href="/"
-              className="text-[12px] text-chalk/50 transition-colors hover:text-chalk sm:text-[13px]"
+              className="text-[12px] leading-none text-chalk/50 transition-colors hover:text-chalk sm:text-[13px]"
             >
               View site ↗
             </Link>
-            <span aria-hidden className="h-3 w-px bg-chalk/15" />
+            <span aria-hidden className="h-4 w-px bg-chalk/15" />
             <SignOutButton redirectTo="/" />
           </nav>
         </div>

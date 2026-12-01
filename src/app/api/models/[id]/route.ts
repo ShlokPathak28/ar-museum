@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 
+import { inlineDisposition } from "@/lib/content-disposition";
 import { prisma } from "@/lib/db";
 import { isAdmin } from "@/lib/session";
 
@@ -42,14 +43,18 @@ export async function GET(
     return NextResponse.json({ error: "Unknown model" }, { status: 404 });
   }
 
+  // A draft's bytes must never land in a shared cache, where an anonymous
+  // request could be served them without reaching the admin check above.
+  const published = asset.exhibit.status === "PUBLISHED";
+
   return new NextResponse(new Uint8Array(asset.bytes), {
     headers: {
       "content-type": asset.mimeType,
       "content-length": String(asset.bytes.byteLength),
-      // Safe because the id is new for every upload.
-      "cache-control": "public, max-age=31536000, immutable",
+      // Immutable is safe because the id is new for every upload.
+      "cache-control": published ? "public, max-age=31536000, immutable" : "private, no-store",
       etag: `"${asset.sha256}"`,
-      "content-disposition": `inline; filename="${asset.filename}"`,
+      "content-disposition": inlineDisposition(asset.filename),
       "x-content-type-options": "nosniff",
     },
   });

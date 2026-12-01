@@ -120,6 +120,13 @@ describe("exhibitAdminSchema", () => {
     }
   });
 
+  it.each(["https://example.com/pic.jpg", "pic.jpg", "//cdn.example.com/pic.jpg"])(
+    "refuses a hero image that next/image cannot load: %s",
+    (heroImage) => {
+      expect(exhibitAdminSchema.safeParse({ ...validExhibit, heroImage }).success).toBe(false);
+    },
+  );
+
   it("only accepts the two statuses the museum uses", () => {
     expect(exhibitAdminSchema.safeParse({ ...validExhibit, status: "ARCHIVED" }).success).toBe(false);
   });

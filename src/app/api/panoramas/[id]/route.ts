@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 
+import { inlineDisposition } from "@/lib/content-disposition";
 import { prisma } from "@/lib/db";
 
 // The bytes come from the database, so there is nothing to prerender.
@@ -38,7 +39,7 @@ export async function GET(
       // Safe because the id is new for every upload.
       "cache-control": "public, max-age=31536000, immutable",
       etag: `"${asset.sha256}"`,
-      "content-disposition": `inline; filename="${asset.filename}"`,
+      "content-disposition": inlineDisposition(asset.filename),
       "x-content-type-options": "nosniff",
     },
   });

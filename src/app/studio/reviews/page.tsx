@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
+import { requireAdmin } from "@/lib/admin";
 import { prisma } from "@/lib/db";
 import { formatDate } from "@/lib/format-date";
 
@@ -21,6 +22,8 @@ const TABS = [
 ] as const;
 
 export default async function StudioReviewsPage({ searchParams }: Props) {
+  await requireAdmin();
+
   const requested = (await searchParams).status;
   const status =
     requested === "VISIBLE" || requested === "HIDDEN" ? requested : ("ALL" as const);
@@ -46,9 +49,9 @@ export default async function StudioReviewsPage({ searchParams }: Props) {
   };
 
   return (
-    <main id="main" tabIndex={-1} className="mx-auto w-full max-w-5xl px-5 pb-24 pt-10 sm:px-8">
+    <main id="main" tabIndex={-1} className="mx-auto w-full max-w-6xl px-5 pb-24 pt-10 sm:px-8">
       <div className="border-b border-ink/15 pb-5">
-        <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-oxblood">
+        <p className="font-mono text-[10.5px] uppercase tracking-[0.22em] text-oxblood">
           {counts.VISIBLE} visible · {counts.HIDDEN} hidden
         </p>
         <h1 className="mt-2 font-serif text-4xl tracking-tight">Review moderation</h1>
@@ -68,7 +71,7 @@ export default async function StudioReviewsPage({ searchParams }: Props) {
               key={tab.value}
               href={href}
               aria-current={active ? "page" : undefined}
-              className={`border px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.16em] transition-colors ${
+              className={`border px-3 py-1.5 font-mono text-[10.5px] uppercase tracking-[0.16em] transition-colors ${
                 active
                   ? "border-ink bg-ink text-paper"
                   : "border-ink/15 text-ink-soft hover:border-ink/40 hover:text-ink"
@@ -102,7 +105,7 @@ export default async function StudioReviewsPage({ searchParams }: Props) {
                     >
                       {review.exhibit.title}
                     </Link>
-                    <p className="mt-0.5 font-mono text-[10px] uppercase tracking-[0.16em] text-ink-soft">
+                    <p className="mt-0.5 font-mono text-[10.5px] uppercase tracking-[0.16em] text-ink-soft">
                       {review.user.name} · {review.user.email} · {formatDate(review.createdAt)}
                     </p>
                   </div>
@@ -115,7 +118,7 @@ export default async function StudioReviewsPage({ searchParams }: Props) {
                       {"☆".repeat(5 - review.rating)}
                     </span>
                     <span
-                      className={`font-mono text-[9px] uppercase tracking-[0.16em] ${
+                      className={`font-mono text-[10.5px] uppercase tracking-[0.16em] ${
                         hidden ? "text-rust" : "text-ink-soft"
                       }`}
                     >

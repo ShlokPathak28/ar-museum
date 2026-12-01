@@ -424,7 +424,7 @@ export default function RoomViewer({ src, alt, hotspots }: Props) {
           type="button"
           onClick={gyroActive ? disableGyro : enableGyro}
           aria-pressed={gyroActive}
-          className="border border-paper/30 bg-ink/60 px-3 py-1.5 font-mono text-[10px] uppercase tracking-widest text-paper transition-colors hover:bg-ink/90"
+          className="border border-paper/30 bg-ink/60 px-3 py-1.5 font-mono text-[10.5px] uppercase tracking-widest text-paper transition-colors hover:bg-ink/90"
         >
           {gyro === "unsupported"
             ? "No motion sensor"
@@ -437,7 +437,7 @@ export default function RoomViewer({ src, alt, hotspots }: Props) {
         <button
           type="button"
           onClick={resetView}
-          className="border border-paper/30 bg-ink/60 px-3 py-1.5 font-mono text-[10px] uppercase tracking-widest text-paper transition-colors hover:bg-ink/90"
+          className="border border-paper/30 bg-ink/60 px-3 py-1.5 font-mono text-[10.5px] uppercase tracking-widest text-paper transition-colors hover:bg-ink/90"
         >
           Reset view
         </button>
@@ -445,12 +445,12 @@ export default function RoomViewer({ src, alt, hotspots }: Props) {
           <button
             type="button"
             onClick={toggleFullscreen}
-            className="border border-paper/30 bg-ink/60 px-3 py-1.5 font-mono text-[10px] uppercase tracking-widest text-paper transition-colors hover:bg-ink/90"
+            className="border border-paper/30 bg-ink/60 px-3 py-1.5 font-mono text-[10.5px] uppercase tracking-widest text-paper transition-colors hover:bg-ink/90"
           >
             {fullscreen ? "Exit full screen" : "Full screen"}
           </button>
         ) : null}
-        <span className="ml-auto hidden font-mono text-[10px] uppercase tracking-widest text-paper/70 sm:inline">
+        <span className="ml-auto hidden font-mono text-[10.5px] uppercase tracking-widest text-paper/70 sm:inline">
           {hint ? "Drag to look · arrow keys" : dragging ? "Steering…" : "Drag to look"}
         </span>
       </div>

@@ -46,6 +46,6 @@ test.describe("guards", () => {
     const response = await page.goto("/studio");
 
     expect(response?.status()).toBe(404);
-    await expect(page.getByText("This page could not be found")).toBeVisible();
+    await expect(page.getByRole("heading", { level: 1, name: "Not on the wall." })).toBeVisible();
   });
 });

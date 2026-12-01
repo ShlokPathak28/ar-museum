@@ -15,7 +15,8 @@ export default async function Image({ params }: { params: Promise<{ slug: string
   const { slug } = await params;
 
   const exhibit = await prisma.exhibit.findUnique({
-    where: { slug },
+    // Drafts get the generic card, same as an unknown slug.
+    where: { slug, status: "PUBLISHED" },
     include: { room: true },
   });
 

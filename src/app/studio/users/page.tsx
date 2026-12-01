@@ -76,7 +76,7 @@ export default async function StudioUsersPage({ searchParams }: Props) {
   return (
     <main id="main" tabIndex={-1} className="mx-auto w-full max-w-6xl px-5 pb-24 pt-10 sm:px-8">
       <div className="border-b border-ink/15 pb-5">
-        <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-oxblood">
+        <p className="font-mono text-[10.5px] uppercase tracking-[0.22em] text-oxblood">
           {countLabel(counts.ADMIN, "admin", "admins")} ·{" "}
           {countLabel(counts.VISITOR, "visitor", "visitors")}
         </p>
@@ -98,7 +98,7 @@ export default async function StudioUsersPage({ searchParams }: Props) {
               key={tab.value}
               href={tabHref(tab.value, q)}
               aria-current={active ? "page" : undefined}
-              className={`border px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.16em] transition-colors ${
+              className={`border px-3 py-1.5 font-mono text-[10.5px] uppercase tracking-[0.16em] transition-colors ${
                 active
                   ? "border-ink bg-ink text-paper"
                   : "border-ink/15 text-ink-soft hover:border-ink/40 hover:text-ink"
@@ -115,7 +115,7 @@ export default async function StudioUsersPage({ searchParams }: Props) {
         <div>
           <label
             htmlFor="user-search"
-            className="font-mono text-[10px] uppercase tracking-[0.18em] text-ink-soft"
+            className="font-mono text-[10.5px] uppercase tracking-[0.18em] text-ink-soft"
           >
             Search accounts
           </label>
@@ -154,7 +154,7 @@ export default async function StudioUsersPage({ searchParams }: Props) {
           <table className="w-full min-w-[52rem] border-collapse text-left text-sm">
             <caption className="sr-only">Registered accounts</caption>
             <thead>
-              <tr className="border-b border-ink/15 font-mono text-[10px] uppercase tracking-[0.16em] text-ink-soft">
+              <tr className="border-b border-ink/15 font-mono text-[10.5px] uppercase tracking-[0.16em] text-ink-soft">
                 <th scope="col" className="px-4 py-3 font-normal">
                   Person
                 </th>
@@ -183,7 +183,7 @@ export default async function StudioUsersPage({ searchParams }: Props) {
                       <div className="flex flex-wrap items-baseline gap-2">
                         <span className="font-medium">{user.name}</span>
                         {isSelf ? (
-                          <span className="font-mono text-[9px] uppercase tracking-[0.16em] text-oxblood">
+                          <span className="font-mono text-[10.5px] uppercase tracking-[0.16em] text-oxblood">
                             You
                           </span>
                         ) : null}
@@ -194,7 +194,7 @@ export default async function StudioUsersPage({ searchParams }: Props) {
                     </td>
                     <td className="px-4 py-3">
                       <span
-                        className={`font-mono text-[9px] uppercase tracking-[0.16em] ${
+                        className={`font-mono text-[10.5px] uppercase tracking-[0.16em] ${
                           isAdmin ? "text-oxblood" : "text-ink-soft"
                         }`}
                       >
@@ -204,7 +204,7 @@ export default async function StudioUsersPage({ searchParams }: Props) {
                     <td className="px-4 py-3 text-[13px] whitespace-nowrap text-ink-soft">
                       {formatDate(user.createdAt)}
                     </td>
-                    <td className="px-4 py-3 font-mono text-[10px] uppercase tracking-[0.12em] text-ink-soft">
+                    <td className="px-4 py-3 font-mono text-[10.5px] uppercase tracking-[0.12em] text-ink-soft">
                       {countLabel(user._count.reviews, "review", "reviews")} ·{" "}
                       {countLabel(user._count.stamps, "stamp", "stamps")}
                     </td>

@@ -29,7 +29,7 @@ function AssetTable({ rows, label }: { rows: AssetCredit[]; label: string }) {
       <table className="w-full min-w-[44rem] border-collapse text-left text-sm">
         <caption className="sr-only">{label}</caption>
         <thead>
-          <tr className="border-b border-ink/15 font-mono text-[10px] uppercase tracking-[0.16em] text-ink-soft">
+          <tr className="border-b border-ink/15 font-mono text-[10.5px] uppercase tracking-[0.16em] text-ink-soft">
             <th scope="col" className="px-4 py-3 font-normal">
               File
             </th>
@@ -95,9 +95,9 @@ export default async function CreditsPage() {
         lede="Dharohar is a fictional museum. The photographs, panoramas and 3D files are real, openly licensed stand-ins for objects the collection has not photographed or scanned yet — each one is named below with its source and licence."
       />
 
-      <main id="main" tabIndex={-1} className="mx-auto w-full max-w-5xl px-5 pb-24 sm:px-8">
+      <main id="main" tabIndex={-1} className="mx-auto w-full max-w-6xl px-5 pb-24 sm:px-8">
         <section className="mt-12 border-l-2 border-oxblood bg-paper px-5 py-4 sm:px-6">
-          <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-oxblood">
+          <p className="font-mono text-[10.5px] uppercase tracking-[0.22em] text-oxblood">
             What is a stand-in
           </p>
           <p className="mt-2 max-w-2xl text-sm leading-relaxed text-ink-soft">
@@ -110,8 +110,26 @@ export default async function CreditsPage() {
           </p>
         </section>
 
-        <section className="mt-14">
-          <h2 className="font-serif text-3xl tracking-tight">3D models</h2>
+        <nav aria-label="On this page" className="mt-10 flex flex-wrap gap-2">
+          {[
+            ["models", "3D models"],
+            ["panoramas", "Room panoramas"],
+            ["photography", "Photography"],
+            ["changes", "What was changed"],
+            ["software", "Software"],
+          ].map(([id, label]) => (
+            <a
+              key={id}
+              href={`#${id}`}
+              className="border border-ink/20 px-3 py-1.5 text-sm text-ink-soft transition-colors hover:border-ink/50 hover:text-ink"
+            >
+              {label}
+            </a>
+          ))}
+        </nav>
+
+        <section id="models" aria-labelledby="models-heading" className="mt-16 scroll-mt-24">
+          <h2 id="models-heading" className="font-serif text-[clamp(1.8rem,3vw,2.4rem)] tracking-tight">3D models</h2>
           <p className="mt-3 max-w-2xl text-sm leading-relaxed text-ink-soft">
             Four files, all CC0. Three are exhibit stand-ins; the vase is the
             AR probe at <code className="font-mono text-[12px]">/spike/ar</code>.
@@ -120,8 +138,8 @@ export default async function CreditsPage() {
         </section>
 
         {uploaded.length > 0 ? (
-          <section className="mt-14">
-            <h2 className="font-serif text-3xl tracking-tight">Uploaded models</h2>
+          <section id="uploaded" aria-labelledby="uploaded-heading" className="mt-16 scroll-mt-24">
+            <h2 id="uploaded-heading" className="font-serif text-[clamp(1.8rem,3vw,2.4rem)] tracking-tight">Uploaded models</h2>
             <p className="mt-3 max-w-2xl text-sm leading-relaxed text-ink-soft">
               Scans added from the Studio after launch. They are stored in the
               database and served from{" "}
@@ -134,7 +152,7 @@ export default async function CreditsPage() {
               <table className="w-full min-w-[40rem] border-collapse text-left text-sm">
                 <caption className="sr-only">Uploaded model credits</caption>
                 <thead>
-                  <tr className="border-b border-ink/15 font-mono text-[10px] uppercase tracking-[0.16em] text-ink-soft">
+                  <tr className="border-b border-ink/15 font-mono text-[10.5px] uppercase tracking-[0.16em] text-ink-soft">
                     <th scope="col" className="px-4 py-3 font-normal">
                       File
                     </th>
@@ -185,8 +203,8 @@ export default async function CreditsPage() {
           </section>
         ) : null}
 
-        <section className="mt-14">
-          <h2 className="font-serif text-3xl tracking-tight">Room panoramas</h2>
+        <section id="panoramas" aria-labelledby="panoramas-heading" className="mt-16 scroll-mt-24">
+          <h2 id="panoramas-heading" className="font-serif text-[clamp(1.8rem,3vw,2.4rem)] tracking-tight">Room panoramas</h2>
           <p className="mt-3 max-w-2xl text-sm leading-relaxed text-ink-soft">
             Two equirectangular photographs, both CC0. They are not the rooms
             described on the site; the room pages say so under the viewer. Object
@@ -195,8 +213,8 @@ export default async function CreditsPage() {
           <AssetTable rows={PANORAMA_CREDITS} label="Panorama credits" />
         </section>
 
-        <section className="mt-14">
-          <h2 className="font-serif text-3xl tracking-tight">Exhibit photography</h2>
+        <section id="photography" aria-labelledby="photography-heading" className="mt-16 scroll-mt-24">
+          <h2 id="photography-heading" className="font-serif text-[clamp(1.8rem,3vw,2.4rem)] tracking-tight">Exhibit photography</h2>
           <p className="mt-3 max-w-2xl text-sm leading-relaxed text-ink-soft">
             Six public-domain or openly licensed photographs of comparable
             objects, one per exhibit card.
@@ -204,8 +222,8 @@ export default async function CreditsPage() {
           <AssetTable rows={PHOTO_CREDITS} label="Photography credits" />
         </section>
 
-        <section className="mt-14">
-          <h2 className="font-serif text-3xl tracking-tight">What was changed</h2>
+        <section id="changes" aria-labelledby="changes-heading" className="mt-16 scroll-mt-24">
+          <h2 id="changes-heading" className="font-serif text-[clamp(1.8rem,3vw,2.4rem)] tracking-tight">What was changed</h2>
           <p className="mt-3 max-w-2xl text-sm leading-relaxed text-ink-soft">
             Licences that require attribution also require that changes are
             stated. Three kinds of change were made, all mechanical:
@@ -233,8 +251,8 @@ export default async function CreditsPage() {
           </ul>
         </section>
 
-        <section className="mt-14">
-          <h2 className="font-serif text-3xl tracking-tight">Software</h2>
+        <section id="software" aria-labelledby="software-heading" className="mt-16 scroll-mt-24">
+          <h2 id="software-heading" className="font-serif text-[clamp(1.8rem,3vw,2.4rem)] tracking-tight">Software</h2>
           <p className="mt-3 max-w-2xl text-sm leading-relaxed text-ink-soft">
             The stack, in the order a request meets it. Versions are the ones in
             <code className="ml-1 font-mono text-[12px]">package.json</code> at the
@@ -244,7 +262,7 @@ export default async function CreditsPage() {
             <table className="w-full min-w-[40rem] border-collapse text-left text-sm">
               <caption className="sr-only">Software credits</caption>
               <thead>
-                <tr className="border-b border-ink/15 font-mono text-[10px] uppercase tracking-[0.16em] text-ink-soft">
+                <tr className="border-b border-ink/15 font-mono text-[10.5px] uppercase tracking-[0.16em] text-ink-soft">
                   <th scope="col" className="px-4 py-3 font-normal">
                     Project
                   </th>
@@ -292,6 +310,10 @@ export default async function CreditsPage() {
           <code className="font-mono text-[12px]">docs/CREDITS.md</code>. A licence
           question about any file here can be answered from that file and the
           source link above it.
+        </p>
+
+        <p className="mt-4 max-w-2xl text-sm leading-relaxed text-ink-soft">
+          Built for INT252 and INT257 with Next.js 16, Prisma, SQLite and WebXR.
         </p>
       </main>
       <SiteFooter />

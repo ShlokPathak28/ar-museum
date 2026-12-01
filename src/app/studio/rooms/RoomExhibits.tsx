@@ -101,7 +101,7 @@ export default function RoomExhibits({
           <h2 id="in-room-heading" className="font-serif text-2xl tracking-tight">
             In this room
           </h2>
-          <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-ink-soft">
+          <span className="font-mono text-[10.5px] uppercase tracking-[0.16em] text-ink-soft">
             {inRoom.length} {inRoom.length === 1 ? "object" : "objects"}
           </span>
         </div>
@@ -119,7 +119,7 @@ export default function RoomExhibits({
               >
                 <div className="min-w-0">
                   <span className="font-medium">{exhibit.title}</span>
-                  <p className="mt-0.5 font-mono text-[10px] uppercase tracking-[0.16em] text-ink-soft">
+                  <p className="mt-0.5 font-mono text-[10.5px] uppercase tracking-[0.16em] text-ink-soft">
                     {exhibit.code} · {exhibit.status === "PUBLISHED" ? "On view" : "Draft"}
                   </p>
                 </div>
@@ -161,7 +161,7 @@ export default function RoomExhibits({
           <h2 id="elsewhere-heading" className="font-serif text-2xl tracking-tight">
             Elsewhere in the museum
           </h2>
-          <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-ink-soft">
+          <span className="font-mono text-[10.5px] uppercase tracking-[0.16em] text-ink-soft">
             {elsewhere.length} available
           </span>
         </div>
@@ -184,7 +184,7 @@ export default function RoomExhibits({
                     />
                     <span className="min-w-0">
                       <span className="font-medium">{exhibit.title}</span>
-                      <span className="mt-0.5 block font-mono text-[10px] uppercase tracking-[0.16em] text-ink-soft">
+                      <span className="mt-0.5 block font-mono text-[10.5px] uppercase tracking-[0.16em] text-ink-soft">
                         {exhibit.code} · {exhibit.roomName} ·{" "}
                         {exhibit.status === "PUBLISHED" ? "On view" : "Draft"}
                       </span>

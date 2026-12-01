@@ -23,7 +23,7 @@ export default function SignOutButton({ redirectTo }: { redirectTo?: string }) {
       type="button"
       onClick={signOut}
       disabled={pending}
-      className="font-mono text-[11px] uppercase tracking-widest opacity-60 transition-opacity hover:opacity-100 disabled:opacity-40"
+      className="text-[12px] leading-none opacity-70 sm:text-[13px] transition-opacity hover:opacity-100 disabled:opacity-40"
     >
       {pending ? "Signing out…" : "Sign out"}
     </button>

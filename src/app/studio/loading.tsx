@@ -13,7 +13,7 @@ export default function StudioLoading() {
     <main id="main" tabIndex={-1} className="mx-auto w-full max-w-6xl px-5 pb-24 pt-10 sm:px-8">
       <p
         role="status"
-        className="font-mono text-[10px] uppercase tracking-[0.22em] text-ink-soft"
+        className="font-mono text-[10.5px] uppercase tracking-[0.22em] text-ink-soft"
       >
         Loading…
       </p>

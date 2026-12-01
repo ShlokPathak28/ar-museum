@@ -54,9 +54,27 @@ test.describe("public spine", () => {
     expect(response.headers()["set-cookie"]).toContain("dharohar_device");
   });
 
-  test("an unknown code falls back to the collection, not a 404", async ({ request }) => {
+  test("an unknown code lands on the scanner and says which code failed", async ({
+    page,
+    request,
+  }) => {
     const response = await request.get("/x/ZZ99", { maxRedirects: 0 });
+    const location = new URL(response.headers()["location"]);
 
-    expect(new URL(response.headers()["location"]).pathname).toBe("/exhibits");
+    expect(location.pathname).toBe("/scan");
+    expect(location.searchParams.get("unknown")).toBe("ZZ99");
+
+    await page.goto("/x/ZZ99");
+    await expect(page.getByRole("alert").filter({ hasText: "ZZ99" })).toContainText(
+      "isn't on any card",
+    );
+  });
+
+  test("an unknown page shows the museum's own 404", async ({ page }) => {
+    const response = await page.goto("/exhibits/does-not-exist");
+
+    expect(response?.status()).toBe(404);
+    await expect(page.getByRole("heading", { level: 1, name: "Not on the wall." })).toBeVisible();
+    await expect(page.getByRole("link", { name: /^Browse the collection/ })).toBeVisible();
   });
 });

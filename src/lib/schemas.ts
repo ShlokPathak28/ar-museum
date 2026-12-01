@@ -67,7 +67,17 @@ export const exhibitAdminSchema = z.object({
       "Eight facts at most.",
     ),
   tags: z.string().trim().max(200, "Keep the tags under 200 characters."),
-  heroImage: z.string().trim().min(1, "Point at an image in /public or an https URL.").max(500),
+  // A path inside /public: `next/image` only loads external hosts listed in
+  // `images.remotePatterns`, and there are none, so an https URL would break.
+  heroImage: z
+    .string()
+    .trim()
+    .min(1, "Point at an image in /public, starting with /.")
+    .max(500)
+    .refine(
+      (value) => value.startsWith("/") && !value.startsWith("//"),
+      "Use a path inside /public, starting with / (for example /images/exhibits/x.jpg).",
+    ),
   modelUrl: z.string().trim().max(500),
   modelUsdz: z.string().trim().max(500),
   status: z.enum(["DRAFT", "PUBLISHED"]),

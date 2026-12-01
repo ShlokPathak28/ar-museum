@@ -55,8 +55,9 @@ export async function saveReview(input: {
       rating: parsed.data.rating,
       body: parsed.data.body,
     },
-    // Editing a hidden review puts it back in the queue as visible.
-    update: { rating: parsed.data.rating, body: parsed.data.body, status: "VISIBLE" },
+    // `status` is deliberately left alone: a review an admin hid stays hidden
+    // when its author edits it. Only an admin can restore it.
+    update: { rating: parsed.data.rating, body: parsed.data.body },
     select: { id: true, rating: true, body: true, createdAt: true },
   });
 
@@ -87,15 +88,23 @@ export async function deleteReview(id: string): Promise<DeleteReviewResult> {
 
   const review = await prisma.review.findUnique({
     where: { id },
-    select: { userId: true, exhibit: { select: { slug: true } } },
+    select: { userId: true, status: true, exhibit: { select: { slug: true } } },
   });
 
   if (!review) {
     return { ok: false, error: "That review no longer exists." };
   }
 
-  if (review.userId !== viewer.user.id && viewer.user.role !== "ADMIN") {
+  const isAdmin = viewer.user.role === "ADMIN";
+
+  if (review.userId !== viewer.user.id && !isAdmin) {
     return { ok: false, error: "You can only delete your own review." };
+  }
+
+  // Deleting then re-posting would put hidden content straight back on the
+  // page, so a hidden review can only be removed by an admin.
+  if (review.status === "HIDDEN" && !isAdmin) {
+    return { ok: false, error: "This review is under moderation and can’t be deleted." };
   }
 
   await prisma.review.delete({ where: { id } });

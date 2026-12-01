@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 
 import ExhibitViewer from "@/components/exhibit/ExhibitViewer";
 import PageMasthead from "@/components/site/PageMasthead";
+import PagerNav from "@/components/site/PagerNav";
 import SiteFooter from "@/components/site/SiteFooter";
 import SiteHeader from "@/components/site/SiteHeader";
 import { prisma } from "@/lib/db";
@@ -39,6 +40,13 @@ function parseFacts(raw: string): string[] {
   }
 }
 
+const COUNT_WORDS = ["Zero", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine"];
+
+/** "Four things to notice": the heading follows however many facts the curator wrote. */
+function countWord(count: number): string {
+  return COUNT_WORDS[count] ?? String(count);
+}
+
 function formatYear(year: number): string {
   return year < 0 ? `${Math.abs(year)} BCE` : `${year} CE`;
 }
@@ -61,7 +69,7 @@ function isoYear(year: number | null): string | undefined {
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { slug } = await params;
   const exhibit = await prisma.exhibit.findUnique({
-    where: { slug },
+    where: { slug, status: "PUBLISHED" },
     select: { title: true, subtitle: true, summary: true, heroImage: true },
   });
 
@@ -90,7 +98,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
 export default async function ExhibitPage({ params }: Params) {
   const { slug } = await params;
 
-  const [exhibit, reviewStats] = await Promise.all([
+  const [exhibit, reviewStats, order] = await Promise.all([
     prisma.exhibit.findUnique({
       where: { slug },
       include: {
@@ -118,9 +126,19 @@ export default async function ExhibitPage({ params }: Params) {
       _avg: { rating: true },
       _count: { _all: true },
     }),
+    // The whole (small) collection in code order, to find the neighbours.
+    prisma.exhibit.findMany({
+      where: { status: "PUBLISHED" },
+      orderBy: { code: "asc" },
+      select: { slug: true, code: true, title: true },
+    }),
   ]);
 
   if (!exhibit || exhibit.status !== "PUBLISHED") notFound();
+
+  const here = order.findIndex((entry) => entry.slug === exhibit.slug);
+  const previous = here > 0 ? order[here - 1] : null;
+  const next = here >= 0 && here < order.length - 1 ? order[here + 1] : null;
 
   const facts = parseFacts(exhibit.facts);
   const paragraphs = exhibit.body
@@ -179,8 +197,9 @@ export default async function ExhibitPage({ params }: Params) {
 
   return (
     <>
-      <SiteHeader back={{ href: "/exhibits", label: "Collection" }} />
+      <SiteHeader />
       <PageMasthead
+        back={{ href: "/exhibits", label: "Collection" }}
         eyebrow={`${exhibit.room.name} · ${exhibit.code}`}
         title={exhibit.title}
         lede={exhibit.subtitle ?? exhibit.summary}
@@ -221,14 +240,28 @@ export default async function ExhibitPage({ params }: Params) {
               </div>
             )}
 
-            <div className="mt-10 space-y-5 text-[15px] leading-relaxed text-ink/90">
-              {paragraphs.map((paragraph, index) => (
-                <p key={index}>{paragraph}</p>
-              ))}
+            <div className="mt-12 max-w-[62ch]">
+              <p className="font-mono text-[10.5px] uppercase tracking-[0.22em] text-oxblood">
+                About this object
+              </p>
+              <div className="mt-5 space-y-5 text-[15px] leading-[1.8] text-ink/90">
+                {paragraphs.map((paragraph, index) => (
+                  <p
+                    key={index}
+                    className={
+                      index === 0
+                        ? "font-serif text-[1.35rem] leading-[1.5] tracking-tight text-ink"
+                        : undefined
+                    }
+                  >
+                    {paragraph}
+                  </p>
+                ))}
+              </div>
             </div>
           </div>
 
-          <aside className="space-y-6 lg:sticky lg:top-8 lg:self-start">
+          <aside className="space-y-6 lg:sticky lg:top-24 lg:self-start">
             <div className="overflow-hidden border border-ink/12 bg-paper">
               <div className="p-2">
                 <Image
@@ -240,27 +273,43 @@ export default async function ExhibitPage({ params }: Params) {
                   className="aspect-[4/3] w-full bg-chalk-deep object-cover"
                 />
               </div>
-              <dl className="divide-y divide-ink/10 border-t border-ink/10 text-sm">
-                <div className="flex justify-between gap-4 px-4 py-2.5">
-                  <dt className="text-ink-soft">Code</dt>
-                  <dd className="font-mono">{exhibit.code}</dd>
-                </div>
-                <div className="flex justify-between gap-4 px-4 py-2.5">
-                  <dt className="text-ink-soft">Room</dt>
-                  <dd>
-                    <Link href={`/rooms/${exhibit.room.slug}`} className="hover:underline">
-                      {exhibit.room.name}
-                    </Link>
+              <dl className="grid grid-cols-2 gap-x-5 gap-y-5 border-t border-ink/10 p-5">
+                <div>
+                  <dt className="font-mono text-[10.5px] uppercase tracking-[0.2em] text-ink-soft">
+                    Code
+                  </dt>
+                  <dd className="mt-1.5 font-serif text-2xl leading-none tracking-tight">
+                    {exhibit.code}
                   </dd>
                 </div>
-                <div className="flex justify-between gap-4 px-4 py-2.5">
-                  <dt className="text-ink-soft">Era</dt>
-                  <dd className="text-right">{exhibit.era}</dd>
+                <div>
+                  <dt className="font-mono text-[10.5px] uppercase tracking-[0.2em] text-ink-soft">
+                    Room
+                  </dt>
+                  <dd className="mt-1.5 font-serif text-lg leading-tight">
+                    <Link
+                      href={`/rooms/${exhibit.room.slug}`}
+                      className="transition-colors hover:text-oxblood"
+                    >
+                      {exhibit.room.name}
+                    </Link>
+                    <span className="mt-0.5 block font-sans text-xs text-ink-soft">
+                      {exhibit.room.floor}
+                    </span>
+                  </dd>
+                </div>
+                <div>
+                  <dt className="font-mono text-[10.5px] uppercase tracking-[0.2em] text-ink-soft">
+                    Era
+                  </dt>
+                  <dd className="mt-1.5 font-serif text-lg leading-tight">{exhibit.era}</dd>
                 </div>
                 {period ? (
-                  <div className="flex justify-between gap-4 px-4 py-2.5">
-                    <dt className="text-ink-soft">Date</dt>
-                    <dd className="text-right">{period}</dd>
+                  <div>
+                    <dt className="font-mono text-[10.5px] uppercase tracking-[0.2em] text-ink-soft">
+                      Date
+                    </dt>
+                    <dd className="mt-1.5 font-serif text-lg leading-tight">{period}</dd>
                   </div>
                 ) : null}
               </dl>
@@ -268,33 +317,59 @@ export default async function ExhibitPage({ params }: Params) {
 
             {facts.length > 0 ? (
               <section className="border border-ink/12 bg-paper p-5">
-                <h2 className="font-serif text-lg tracking-tight">Four things to notice</h2>
-                <ul className="mt-3 space-y-2 text-sm leading-relaxed">
-                  {facts.map((fact) => (
-                    <li key={fact} className="flex gap-2">
-                      <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-oxblood" />
+                <h2 className="font-serif text-xl tracking-tight">
+                  {facts.length === 1 ? "One thing to notice" : `${countWord(facts.length)} things to notice`}
+                </h2>
+                <ol className="mt-4 space-y-3 text-sm leading-relaxed">
+                  {facts.map((fact, index) => (
+                    <li key={fact} className="flex gap-3">
+                      <span className="mt-0.5 font-mono text-[11px] text-brass">
+                        {String(index + 1).padStart(2, "0")}
+                      </span>
                       <span>{fact}</span>
                     </li>
                   ))}
-                </ul>
+                </ol>
               </section>
             ) : null}
 
             <div className="border border-ink/12 bg-paper p-5 text-sm">
-              <p className="leading-relaxed text-ink-soft">
+              <p className="font-mono text-[10.5px] uppercase tracking-[0.2em] text-oxblood">
+                In your hand
+              </p>
+              <p className="mt-3 leading-relaxed text-ink-soft">
                 {modelUrl
                   ? "Open this page on a phone and tap “Place in your room” to set the object down at real scale."
                   : "This exhibit has no AR mode yet."}
               </p>
-              <Link
-                href="/markers"
-                className="mt-3 inline-block font-medium text-oxblood hover:underline"
-              >
-                Print the marker card →
-              </Link>
+              <div className="mt-4 flex flex-wrap gap-x-6 gap-y-2">
+                <Link
+                  href={`/rooms/${exhibit.room.slug}`}
+                  className="font-medium text-oxblood hover:underline"
+                >
+                  See it in the room →
+                </Link>
+                <Link href="/markers" className="font-medium text-oxblood hover:underline">
+                  Print the marker card →
+                </Link>
+              </div>
             </div>
           </aside>
       </div>
+
+      <PagerNav
+        label="More objects"
+        previous={
+          previous
+            ? { href: `/exhibits/${previous.slug}`, kicker: `Previous · ${previous.code}`, title: previous.title }
+            : null
+        }
+        next={
+          next
+            ? { href: `/exhibits/${next.slug}`, kicker: `Next · ${next.code}`, title: next.title }
+            : null
+        }
+      />
 
       <ReviewSection
         exhibitId={exhibit.id}
