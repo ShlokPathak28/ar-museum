@@ -2,7 +2,7 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <title>Dharohar — Track 01 — The Visitor Walks In</title>
+    <title>Person 1 — Visitor experience &amp; accessibility</title>
     <link rel="stylesheet" href="handout.css" />
   </head>
   <body>
@@ -10,299 +10,105 @@
       <header class="masthead">
         <p class="eyebrow">
           <span class="dot"></span>
-          Dharohar · Presentation handout
-          <span class="track">Track 01 of 03</span>
+          Dharohar · Track 01
+          <span class="who">Person 1</span>
         </p>
         <div class="title-row">
-          <h1>The Visitor<br />Walks In</h1>
-          <div class="track-mark">01</div>
+          <h1>Visitor experience<br />&amp; accessibility</h1>
+          <div class="num">01</div>
         </div>
-        <p class="subtitle">
-          Front of house — the design language, the collection browser, the QR
-          card loop, the passport and the accessibility pass.
+        <p class="deck">
+          You show the museum a visitor sees: browse the collection, scan a card,
+          collect stamps.
         </p>
       </header>
 
-      <nav class="rail">
-        <div class="on"><span>01</span>Visitor experience</div>
-        <div><span>02</span>3D · AR · 360°</div>
-        <div><span>03</span>Data · Studio · Ship</div>
-      </nav>
-
-      <p class="pitch">
-        Everything a visitor touches before they ever meet the code: a museum
-        that reads like a printed catalogue, works from a keyboard or a screen
-        reader, and turns a paper QR card into a <em>stamped passport</em>.
-      </p>
+      <section>
+        <h2>Show these screens <span class="hint">in this order</span></h2>
+        <table class="screens">
+          <tbody>
+            <tr>
+              <td class="n">1</td>
+              <td class="route">/</td>
+              <td class="what">The three gallery doors. Click <b>Enter the collection</b>.</td>
+            </tr>
+            <tr>
+              <td class="n">2</td>
+              <td class="route">/exhibits</td>
+              <td class="what">Type <b>bidri</b>, then filter by room and tick <b>3D only</b>. Point at the URL changing.</td>
+            </tr>
+            <tr>
+              <td class="n">3</td>
+              <td class="route">/exhibits/bidri-hookah-base</td>
+              <td class="what">One object: history, materials, where it sits in the room.</td>
+            </tr>
+            <tr>
+              <td class="n">4</td>
+              <td class="route">/scan<span class="tag">type the code TH01</span></td>
+              <td class="what">Opens the same object page a printed QR card opens.</td>
+            </tr>
+            <tr>
+              <td class="n">5</td>
+              <td class="route">/passport<span class="tag">signed in</span></td>
+              <td class="what">The stamps collected so far and the progress ring.</td>
+            </tr>
+            <tr>
+              <td class="n">6</td>
+              <td class="route">/markers<span class="tag">Ctrl + P</span></td>
+              <td class="what">The printable A6 cards. Show the print preview, not the print.</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
 
       <section>
-        <h2>What you own</h2>
+        <h2>Know these files</h2>
         <table class="files">
-          <thead>
-            <tr>
-              <th>Area</th>
-              <th>Files</th>
-              <th>Why it matters</th>
-            </tr>
-          </thead>
           <tbody>
             <tr>
-              <td>Shell &amp; identity</td>
-              <td class="code-cell">
-                <code>src/app/layout.tsx</code>,
-                <code>src/components/site/*</code>,
-                <code>src/app/globals.css</code>
-              </td>
-              <td>Vault / chalk / brass / oxblood tokens; serif labels, mono numerals.</td>
+              <td class="path">src/app/page.tsx</td>
+              <td class="why">Home page and the three gallery doors.</td>
             </tr>
             <tr>
-              <td>The collection</td>
-              <td class="code-cell">
-                <code>src/app/exhibits/{page,[slug]}</code>,
-                <code>ExhibitBrowser</code>, <code>ExhibitCard</code>,
-                <code>src/lib/accent.ts</code>
-              </td>
-              <td>ISR grid, URL-backed filters, tag colours.</td>
+              <td class="path">src/app/exhibits/page.tsx</td>
+              <td class="why">The collection grid, cached for 60 seconds.</td>
             </tr>
             <tr>
-              <td>Rooms</td>
-              <td class="code-cell">
-                <code>src/app/rooms/{page,[slug]}</code>
-              </td>
-              <td>The gallery list and the stage around the 360° viewer.</td>
+              <td class="path">src/app/exhibits/[slug]/page.tsx</td>
+              <td class="why">One object page.</td>
             </tr>
             <tr>
-              <td>QR → object</td>
-              <td class="code-cell">
-                <code>src/app/scan/page.tsx</code>,
-                <code>src/app/x/[code]/route.ts</code>,
-                <code>scripts/print-cards.mjs</code>
-              </td>
-              <td>A printed card resolves a code, records the scan, stamps the passport.</td>
+              <td class="path">src/components/exhibit/ExhibitBrowser.tsx</td>
+              <td class="why">Search and filters, done in the browser.</td>
             </tr>
             <tr>
-              <td>Passport</td>
-              <td class="code-cell">
-                <code>src/app/passport/page.tsx</code>,
-                <code>src/lib/passport.ts</code>, <code>src/lib/device.ts</code>
-              </td>
-              <td>Stamps per device, claimed by the account on next visit.</td>
+              <td class="path">src/app/x/[code]/route.ts</td>
+              <td class="why">QR code → object. Records the scan and the stamp.</td>
             </tr>
             <tr>
-              <td>Accessibility</td>
-              <td class="code-cell">
-                <code>e2e/a11y.spec.ts</code>,
-                <code>src/lib/format-date.ts</code>
-              </td>
-              <td>Skip link, landmarks, focus order, Kolkata-pinned dates.</td>
+              <td class="path">src/app/passport/page.tsx</td>
+              <td class="why">Stamps and the progress ring.</td>
+            </tr>
+            <tr>
+              <td class="path">src/app/globals.css</td>
+              <td class="why">Colours, type, the whole look.</td>
+            </tr>
+            <tr>
+              <td class="path">e2e/a11y.spec.ts</td>
+              <td class="why">Keyboard order and landmark checks.</td>
             </tr>
           </tbody>
         </table>
-      </section>
-
-      <section>
-        <h2>Five things to say</h2>
-        <ol class="points">
-          <li>
-            <p>
-              <b>The page is a catalogue, not a dashboard.</b> Chalk paper,
-              vault-black shelves, brass rules and one oxblood accent for the
-              thing to press. A display serif carries the label, mono carries
-              the numbers — the same grammar as a museum object card.
-            </p>
-          </li>
-          <li>
-            <p>
-              <b>Static speed, live shelves.</b> Landing, exhibits, rooms, scan
-              and markers all set <code>revalidate = 60</code>. When a curator
-              saves, <code>revalidateMuseum()</code> busts seven paths plus the
-              changed slug, so a new label is live without a rebuild.
-            </p>
-          </li>
-          <li>
-            <p>
-              <b>Filtering never round-trips.</b> The server ships the whole
-              published grid; <code>ExhibitBrowser</code> narrows it in the
-              browser and mirrors <code>?q&amp;room&amp;tag&amp;model</code>
-              into the address bar with <code>replaceState</code> — shareable
-              links, working back button, still a static route.
-            </p>
-          </li>
-          <li>
-            <p>
-              <b>The QR loop is the magic trick.</b> An A6 card encodes
-              <code>/x/TH01</code>. That handler resolves the code, writes a
-              <code>Scan</code> row and an idempotent <code>Stamp</code> keyed
-              by a year-long device cookie, then redirects to the real slug.
-              Sign in later and guest stamps are claimed by the account.
-            </p>
-          </li>
-          <li>
-            <p>
-              <b>Accessibility was a pass, not an afterthought.</b> The skip link
-              is the first tab stop on public and studio chrome; one
-              <code>h1</code> and one <code>main#main</code> per page;
-              <code>formatDate</code> pins Kolkata so server and browser never
-              disagree. <code>a11y.spec.ts</code> asserts the keyboard order
-              that axe cannot.
-            </p>
-          </li>
-        </ol>
-      </section>
-
-      </div>
-
-      <div class="page">
-        <header class="running">
-          <span class="dot"></span>
-          Dharohar · Track 01 · Visitor experience
-          <span class="who">Person 1 · page 2 of 2</span>
-        </header>
-
-      <section>
-        <h2>Demo — four minutes</h2>
-        <table class="demo">
-          <thead>
-            <tr>
-              <th>Time</th>
-              <th>Do this</th>
-              <th>Say this</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>0:00</td>
-              <td>Land on <code>/</code></td>
-              <td>“The whole museum on one screen: three doors, one collection.”</td>
-            </tr>
-            <tr>
-              <td>0:30</td>
-              <td>Open Exhibits, type “bidri”</td>
-              <td>“No request — the grid was already here. Watch the address bar.”</td>
-            </tr>
-            <tr>
-              <td>1:15</td>
-              <td>Add a room filter, tick 3D only</td>
-              <td>“Copy this link and it reopens exactly here.”</td>
-            </tr>
-            <tr>
-              <td>1:45</td>
-              <td>Open the exhibit</td>
-              <td>“One page: history, materials, the 3D model, AR, and the room it lives in.”</td>
-            </tr>
-            <tr>
-              <td>2:30</td>
-              <td><code>/scan</code> → type <code>TH01</code></td>
-              <td>“This is the same path the printed card takes.”</td>
-            </tr>
-            <tr>
-              <td>3:00</td>
-              <td><code>/passport</code>, signed in</td>
-              <td>“Guest stamps are claimed here; the ring is the percentage of the collection.”</td>
-            </tr>
-            <tr>
-              <td>3:40</td>
-              <td><code>/markers</code> → print preview</td>
-              <td>“Cards are generated from the live origin, so the QR points at the right host.”</td>
-            </tr>
-          </tbody>
-        </table>
-      </section>
-
-      <section class="keep">
-        <h2>If they ask</h2>
-        <dl class="qa">
-          <div>
-            <dt>Why ISR at 60 seconds?</dt>
-            <dd>
-              It keeps a six-object museum fast while staying editable.
-              Revalidation on save does the real work; the minute is a floor.
-            </dd>
-          </div>
-          <div>
-            <dt>Does filtering work without JavaScript?</dt>
-            <dd>
-              No. The server-rendered grid is the fallback; filtering is an
-              enhancement. Say it plainly rather than overclaim.
-            </dd>
-          </div>
-          <div>
-            <dt>Is the camera feed uploaded?</dt>
-            <dd>
-              No. <code>qr-scanner</code> decodes on the device; only the
-              four-character code leaves the phone.
-            </dd>
-          </div>
-          <div>
-            <dt>Why a cookie and not localStorage?</dt>
-            <dd>
-              It is httpOnly and lasts a year, and it doubles as the scan
-              record. Storage would lose stamps on a cache clear.
-            </dd>
-          </div>
-        </dl>
-      </section>
-
-      <section class="keep">
-        <h2>Before you present</h2>
-        <ul class="check">
-          <li><code>npm run test:e2e -- a11y.spec.ts</code> is green.</li>
-          <li>Regenerate cards from the live origin, not localhost.</li>
-          <li>One published exhibit with a QR code ready.</li>
-          <li>Phone on HTTPS for the camera, or type the code.</li>
-        </ul>
-        <p class="note">
-          Boundary: the 3D viewers and the Studio belong to the other two
-          tracks. Do not open them during this demo.
-        </p>
-      </section>
-
-      <section class="keep">
-        <h2>If the demo breaks</h2>
-        <ul class="fallback">
-          <li>
-            <b>No network</b>
-            Run the site locally and swap the URL in the address bar. Say so
-            out loud; nobody minds.
-          </li>
-          <li>
-            <b>Camera refuses</b>
-            Type the short code into <code>/scan</code>. It is the same handler,
-            minus the decoder.
-          </li>
-          <li>
-            <b>Wrong exhibits</b>
-            Check Studio: a draft is invisible on purpose. Publish, then reload.
-          </li>
-          <li>
-            <b>Stamps look empty</b>
-            Passport is signed-in only. Use the demo account, not a fresh tab.
-          </li>
-        </ul>
-      </section>
-
-      <section class="keep">
-        <h2>Numbers worth quoting</h2>
-        <div class="stats">
-          <div><b>6</b><span>Published objects</span></div>
-          <div><b>2</b><span>Gallery rooms</span></div>
-          <div><b>60<small>s</small></b><span>ISR window</span></div>
-          <div><b>7</b><span>Paths revalidated on save</span></div>
-        </div>
       </section>
 
       <div class="handoff">
-        <span class="label">Handoff</span>
-        <p>
-          “That’s the front of house. Person 2 picks up the object itself — the
-          3D model, the AR placement, and the room panorama.”
-        </p>
+        <span class="label">Then</span>
+        <p>“That’s the visitor side. Person 2 takes the object itself.”</p>
       </div>
 
       <footer class="colophon">
         <span class="mark">Dharohar · A museum in the browser</span>
         <span>Track 01 · Visitor experience &amp; accessibility</span>
-        <span>Person 1</span>
       </footer>
     </div>
   </body>

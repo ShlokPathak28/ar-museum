@@ -2,7 +2,7 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <title>Dharohar — Track 03 — The Museum Runs Itself</title>
+    <title>Person 3 — Data, auth, Studio &amp; deployment</title>
     <link rel="stylesheet" href="handout.css" />
   </head>
   <body>
@@ -10,321 +10,110 @@
       <header class="masthead">
         <p class="eyebrow">
           <span class="dot"></span>
-          Dharohar · Presentation handout
-          <span class="track">Track 03 of 03</span>
+          Dharohar · Track 03
+          <span class="who">Person 3</span>
         </p>
         <div class="title-row">
-          <h1>The Museum<br />Runs Itself</h1>
-          <div class="track-mark">03</div>
+          <h1>Data, auth, Studio<br />&amp; deployment</h1>
+          <div class="num">03</div>
         </div>
-        <p class="subtitle">
-          Back of house — the schema, authentication and reset mail, the Studio,
-          the deploy path, and the tests that make it trustworthy.
+        <p class="deck">
+          You show the back of house: how an object gets in, who is allowed to
+          put it there, and how it reaches the internet.
         </p>
       </header>
 
-      <nav class="rail">
-        <div><span>01</span>Visitor experience</div>
-        <div><span>02</span>3D · AR · 360°</div>
-        <div class="on"><span>03</span>Data · Studio · Ship</div>
-      </nav>
-
-      <p class="pitch">
-        The part nobody photographs: a schema that survives a curator’s
-        mistakes, auth that fails closed, a Studio only two people can enter,
-        and a deploy reproducible from a <em>clean tree</em>.
-      </p>
+      <section>
+        <h2>Show these screens <span class="hint">in this order</span></h2>
+        <table class="screens">
+          <tbody>
+            <tr>
+              <td class="n">1</td>
+              <td class="route">/login<span class="tag">admin account</span></td>
+              <td class="what">Sign in. It lands on the Studio dashboard.</td>
+            </tr>
+            <tr>
+              <td class="n">2</td>
+              <td class="route">/studio/exhibits</td>
+              <td class="what">Open a draft and <b>publish</b> it.</td>
+            </tr>
+            <tr>
+              <td class="n">3</td>
+              <td class="route">/exhibits</td>
+              <td class="what">The draft is public now, with no rebuild.</td>
+            </tr>
+            <tr>
+              <td class="n">4</td>
+              <td class="route">/studio/reviews</td>
+              <td class="what">Approve one review. It appears on the object page.</td>
+            </tr>
+            <tr>
+              <td class="n">5</td>
+              <td class="route">/studio/users</td>
+              <td class="what">Two admins. Everyone else is a visitor.</td>
+            </tr>
+            <tr>
+              <td class="n">6</td>
+              <td class="route">/forgot-password</td>
+              <td class="what">The reset link flow, end to end.</td>
+            </tr>
+            <tr>
+              <td class="n">7</td>
+              <td class="route">/studio<span class="tag">logged out</span></td>
+              <td class="what">Redirected to login. Show that the gate is real.</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
 
       <section>
-        <h2>What you own</h2>
+        <h2>Know these files</h2>
         <table class="files">
-          <thead>
-            <tr>
-              <th>Area</th>
-              <th>Files</th>
-              <th>Why it matters</th>
-            </tr>
-          </thead>
           <tbody>
             <tr>
-              <td>Schema &amp; data</td>
-              <td class="code-cell">
-                <code>prisma/schema.prisma</code>,
-                <code>prisma/migrations/</code>, <code>src/lib/db.ts</code>
-              </td>
-              <td>Exhibit, Room, Review, Scan, Stamp, Verification.</td>
+              <td class="path">prisma/schema.prisma</td>
+              <td class="why">The data model: exhibits, rooms, reviews, scans, stamps.</td>
             </tr>
             <tr>
-              <td>Auth &amp; roles</td>
-              <td class="code-cell">
-                <code>src/lib/{auth,session,admin,user-admin}.ts</code>,
-                <code>src/proxy.ts</code>
-              </td>
-              <td>Better Auth sessions, the ADMIN gate, the last-admin guard.</td>
+              <td class="path">src/lib/auth.ts</td>
+              <td class="why">Better Auth setup and the password-reset hook.</td>
             </tr>
             <tr>
-              <td>Reset &amp; mail</td>
-              <td class="code-cell">
-                <code>src/lib/{password-reset,email,mail-from}.ts</code>
-              </td>
-              <td>Single-use token; SendGrid over plain <code>fetch</code>.</td>
+              <td class="path">src/proxy.ts</td>
+              <td class="why">Redirects anyone who is not an admin away from /studio.</td>
             </tr>
             <tr>
-              <td>Studio</td>
-              <td class="code-cell">
-                <code>src/app/studio/**</code>
-              </td>
-              <td>Exhibit and room CRUD, review moderation, user roles.</td>
+              <td class="path">src/lib/admin.ts</td>
+              <td class="why">requireAdmin — the check every action runs itself.</td>
             </tr>
             <tr>
-              <td>Validation</td>
-              <td class="code-cell">
-                <code>src/lib/schemas.ts</code>
-              </td>
-              <td>One Zod schema shared by the form and the Server Action.</td>
+              <td class="path">src/app/studio/exhibits/actions.ts</td>
+              <td class="why">Save, publish and delete an exhibit.</td>
             </tr>
             <tr>
-              <td>Deploy &amp; ops</td>
-              <td class="code-cell">
-                <code>scripts/{db-deploy,db-studio,make-admin}.mjs</code>,
-                <code>docs/*</code>
-              </td>
-              <td>Migrations over HTTP, the env split, the runbooks.</td>
+              <td class="path">src/lib/email.ts</td>
+              <td class="why">Sends the reset mail through SendGrid.</td>
             </tr>
             <tr>
-              <td>Quality</td>
-              <td class="code-cell">
-                <code>e2e/*</code>,
-                <code>src/lib/__tests__/*</code>
-              </td>
-              <td>153 unit tests, 32 end-to-end, plus the build gate.</td>
+              <td class="path">scripts/db-deploy.mjs</td>
+              <td class="why">Migrations against Turso.</td>
+            </tr>
+            <tr>
+              <td class="path">e2e/ · src/lib/__tests__/</td>
+              <td class="why">153 unit tests and 32 end-to-end tests.</td>
             </tr>
           </tbody>
         </table>
-      </section>
-
-      <section>
-        <h2>Five things to say</h2>
-        <ol class="points">
-          <li>
-            <p>
-              <b>Prisma 7 over libSQL.</b> <code>@prisma/adapter-libsql</code>
-              speaks to Turso over HTTPS, which is what lets a serverless
-              function reach the database without a pooled TCP connection.
-              Migrations run through <code>scripts/db-deploy.mjs</code> rather
-              than <code>prisma migrate deploy</code>, because the driver is
-              HTTP-first.
-            </p>
-          </li>
-          <li>
-            <p>
-              <b>One schema, two consumers.</b> <code>src/lib/schemas.ts</code>
-              holds the same Zod rules the form uses, and the Server Action
-              re-checks them. “The form accepts what the action rejects” is a
-              whole class of bug that a shared schema deletes.
-            </p>
-          </li>
-          <li>
-            <p>
-              <b>Auth fails closed, twice.</b> <code>src/proxy.ts</code> guards
-              <code>/studio</code>, and every Server Action calls
-              <code>requireAdmin()</code> again — middleware is a convenience,
-              never the security boundary. The last-admin guard refuses any
-              change that would leave the museum with nobody who can publish.
-            </p>
-          </li>
-          <li>
-            <p>
-              <b>Reset tokens are Better Auth’s, not ours.</b> One hour, single
-              use, consumed in the same transaction as the password write;
-              <code>revokeSessionsOnPasswordReset</code> signs out other
-              devices. Mail is SendGrid over <code>fetch</code> with a Single
-              Sender — no DNS domain and no mail dependency.
-            </p>
-          </li>
-          <li>
-            <p>
-              <b>Deploys are boring on purpose.</b>
-              <code>git archive</code> into a tree with no <code>.git</code> and
-              no <code>.env*</code>, then <code>vercel deploy --prod</code>.
-              Environment variables are the only difference between local and
-              production, and the Mumbai region
-              (<code>aws-ap-south-1</code>) is a latency decision for Indian
-              visitors.
-            </p>
-          </li>
-        </ol>
-      </section>
-
-      </div>
-
-      <div class="page">
-        <header class="running">
-          <span class="dot"></span>
-          Dharohar · Track 03 · Data, auth &amp; deploy
-          <span class="who">Person 3 · page 2 of 2</span>
-        </header>
-
-      <section>
-        <h2>Demo — four minutes</h2>
-        <table class="demo">
-          <thead>
-            <tr>
-              <th>Time</th>
-              <th>Do this</th>
-              <th>Say this</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>0:00</td>
-              <td>Sign in as an admin</td>
-              <td>“Two admins. Everyone else is a visitor and never sees a Studio link.”</td>
-            </tr>
-            <tr>
-              <td>0:30</td>
-              <td>Studio → New exhibit → save draft</td>
-              <td>“The same Zod schema validates the form and the action.”</td>
-            </tr>
-            <tr>
-              <td>1:00</td>
-              <td>Publish, then open the public page</td>
-              <td>“Revalidation fires; the new label is live with no rebuild.”</td>
-            </tr>
-            <tr>
-              <td>1:30</td>
-              <td>Studio → Reviews → approve</td>
-              <td>“Moderation is a state change, not a delete.”</td>
-            </tr>
-            <tr>
-              <td>2:00</td>
-              <td>Visit <code>/studio</code> as a visitor</td>
-              <td>“Redirected. And the action itself checks again.”</td>
-            </tr>
-            <tr>
-              <td>2:30</td>
-              <td><code>/forgot-password</code></td>
-              <td>“Always the same answer; the token lasts an hour and works once.”</td>
-            </tr>
-            <tr>
-              <td>3:10</td>
-              <td>Show the test and build output</td>
-              <td>“153 unit, 32 end-to-end. The deploy is trusted because these are green.”</td>
-            </tr>
-          </tbody>
-        </table>
-      </section>
-
-      <section class="keep">
-        <h2>If they ask</h2>
-        <dl class="qa">
-          <div>
-            <dt>Why not Postgres?</dt>
-            <dd>
-              Turso’s HTTP driver removes connection pooling from a serverless
-              deploy and the schema is small. Postgres is the better answer at
-              higher write volume.
-            </dd>
-          </div>
-          <div>
-            <dt>Why check admin twice?</dt>
-            <dd>
-              Middleware can be bypassed by a direct action call or a matcher
-              mistake. The action-level <code>requireAdmin()</code> is the real
-              boundary.
-            </dd>
-          </div>
-          <div>
-            <dt>What if the last admin leaves?</dt>
-            <dd>
-              <code>checkUserRoleChange</code> refuses it before the write.
-              There is a unit test pinned to that rule.
-            </dd>
-          </div>
-          <div>
-            <dt>Is the reset token stored in plaintext?</dt>
-            <dd>
-              No. Better Auth keeps it in <code>Verification</code> and consumes
-              it atomically with the password write.
-            </dd>
-          </div>
-          <div>
-            <dt>How do you know live matches the repo?</dt>
-            <dd>
-              Each deployment is cut from <code>git archive HEAD</code>; the
-              commit is the deployment.
-            </dd>
-          </div>
-          <div>
-            <dt>What breaks first if it scales?</dt>
-            <dd>
-              Mail deliverability, then write throughput. A verified domain and
-              a pooled Postgres are the next two moves.
-            </dd>
-          </div>
-        </dl>
-      </section>
-
-      <section class="keep">
-        <h2>Before you present</h2>
-        <ul class="check">
-          <li>Admin password changed from the throwaway one.</li>
-          <li>One draft and one published exhibit staged.</li>
-          <li><code>/studio/users</code> shows both admins.</li>
-          <li><code>npm test</code> and <code>npm run build</code> run that morning.</li>
-        </ul>
-        <p class="note">
-          Boundary: the visitor pages and the 3D viewers belong to Persons 1 and
-          2. Show the Studio, the gate and the deploy — nothing else.
-        </p>
-      </section>
-
-      <section class="keep">
-        <h2>If the demo breaks</h2>
-        <ul class="fallback">
-          <li>
-            <b>Sign-in fails</b>
-            Wrong environment. Production admins are the two known addresses;
-            check them in <code>/studio/users</code>.
-          </li>
-          <li>
-            <b>New exhibit is not public</b>
-            It is a draft. Publishing is what triggers the revalidation.
-          </li>
-          <li>
-            <b>Reset email is slow</b>
-            Say the honest thing: Single Sender can be filtered. Show the
-            dev-log path instead.
-          </li>
-          <li>
-            <b>Tests are red on stage</b>
-            Do not run them live. Quote the morning's run and move on.
-          </li>
-        </ul>
-      </section>
-
-      <section class="keep">
-        <h2>Numbers worth quoting</h2>
-        <div class="stats">
-          <div><b>153</b><span>Unit tests</span></div>
-          <div><b>32</b><span>End-to-end tests</span></div>
-          <div><b>2</b><span>Admin checks per action</span></div>
-          <div><b>1<small>h</small></b><span>Reset token life</span></div>
-        </div>
       </section>
 
       <div class="handoff">
-        <span class="label">Handoff</span>
-        <p>
-          “That’s the machine room. Back to the whole team for the numbers, the
-          trade-offs we chose, and questions.”
-        </p>
+        <span class="label">Then</span>
+        <p>“That’s the machine room. Back to the team for questions.”</p>
       </div>
 
       <footer class="colophon">
         <span class="mark">Dharohar · A museum in the browser</span>
-        <span>Track 03 · Data, auth, Studio, deployment</span>
-        <span>Person 3</span>
+        <span>Track 03 · Data, auth, Studio &amp; deployment</span>
       </footer>
     </div>
   </body>
