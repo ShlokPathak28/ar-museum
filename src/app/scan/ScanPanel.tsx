@@ -325,10 +325,21 @@ export default function ScanPanel({
         ) : null}
 
         <div className="mt-6 border-t border-ink/10 pt-4">
-          <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-ink-soft">
-            On display
-          </p>
-          <ul className="mt-2">
+          <div className="flex items-baseline justify-between gap-3">
+            <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-ink-soft">
+              On display
+            </p>
+            <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-ink-soft/70">
+              {codes.length} codes
+            </span>
+          </div>
+          {/* The collection grew to 35 codes; an unbounded list made this panel
+              (and the camera beside it) metres tall. Bounded and scrollable, it
+              stays a sidebar at any collection size. */}
+          <ul
+            aria-label="Exhibits on display"
+            className="mt-2 max-h-72 overflow-y-auto overscroll-contain pr-2"
+          >
             {codes.map((exhibit) => (
               <li key={exhibit.code}>
                 {/* Plain <a>: /x/[code] is a redirecting route handler, not a page. */}
