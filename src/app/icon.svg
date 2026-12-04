@@ -1,0 +1,175 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220" width="100%" height="100%">
+  <defs>
+    <!-- Antique Gold Metallic Gradient (Primary Emblem & Accents) -->
+    <linearGradient id="antiqueGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F5E3BD" />
+      <stop offset="28%" stop-color="#D4A359" />
+      <stop offset="62%" stop-color="#C8A062" />
+      <stop offset="85%" stop-color="#9A7238" />
+      <stop offset="100%" stop-color="#E5BF7D" />
+    </linearGradient>
+
+    <!-- UserSpace Horizontal Gold Gradient (Safe for Horizontal Rules & Lines) -->
+    <linearGradient id="goldRuleH" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="620" y2="0">
+      <stop offset="0%" stop-color="#D4A359" stop-opacity="0.85" />
+      <stop offset="55%" stop-color="#F3DFB6" stop-opacity="0.95" />
+      <stop offset="88%" stop-color="#C8A062" stop-opacity="0.45" />
+      <stop offset="100%" stop-color="#C8A062" stop-opacity="0.0" />
+    </linearGradient>
+
+    <!-- UserSpace Vertical Gold Gradient (Safe for Vertical Divider Bars) -->
+    <linearGradient id="goldRuleV" gradientUnits="userSpaceOnUse" x1="0" y1="60" x2="0" y2="145">
+      <stop offset="0%" stop-color="#D4A359" stop-opacity="0.15" />
+      <stop offset="50%" stop-color="#F3DFB6" stop-opacity="0.95" />
+      <stop offset="100%" stop-color="#D4A359" stop-opacity="0.15" />
+    </linearGradient>
+
+    <!-- Vertical Gold Gradient for Arch & Sculpted Vessel -->
+    <linearGradient id="goldVertical" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#F7E7C8" />
+      <stop offset="38%" stop-color="#D4A359" />
+      <stop offset="78%" stop-color="#A67B3D" />
+      <stop offset="100%" stop-color="#755322" />
+    </linearGradient>
+
+    <!-- Soft Cream Archival Gradient for Wordmark -->
+    <linearGradient id="archivalCream" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFDF9" />
+      <stop offset="65%" stop-color="#F5F0EB" />
+      <stop offset="100%" stop-color="#DFD5C7" />
+    </linearGradient>
+
+    <!-- Subtle Ambient Radial Glow Behind Emblem -->
+    <radialGradient id="ambientGlow" cx="50%" cy="50%" r="55%">
+      <stop offset="0%" stop-color="#D4A359" stop-opacity="0.24" />
+      <stop offset="55%" stop-color="#C8A062" stop-opacity="0.07" />
+      <stop offset="100%" stop-color="#0D0B09" stop-opacity="0" />
+    </radialGradient>
+
+    <!-- Dark Obsidian Wood-Tone Surface Gradient -->
+    <linearGradient id="obsidianBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#15120E" />
+      <stop offset="50%" stop-color="#0D0B09" />
+      <stop offset="100%" stop-color="#080705" />
+    </linearGradient>
+
+    <!-- Subtle Drop Shadow for Depth -->
+    <filter id="softShadow" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="#000000" flood-opacity="0.55" />
+    </filter>
+  </defs>
+  <rect width="220" height="220" rx="28" fill="url(#obsidianBg)" />
+  <rect x="8" y="8" width="204" height="204" rx="22" fill="none" stroke="url(#antiqueGold)" stroke-width="1.1" stroke-opacity="0.45" />
+    <!-- Ambient Heritage Glow -->
+    <circle cx="110" cy="110" r="88" fill="url(#ambientGlow)" />
+
+    <!-- Subtle Outer Astrolabe / Archival Ring -->
+    <circle cx="110" cy="110" r="78" fill="none" stroke="#D4A359" stroke-width="0.8" stroke-opacity="0.35" stroke-dasharray="3 5" />
+    <circle cx="110" cy="110" r="70" fill="none" stroke="#C8A062" stroke-width="0.6" stroke-opacity="0.24" />
+
+    <!-- Cardinal Axis Hairlines (AR Spatial Calibration Ticks) -->
+    <rect x="109.4" y="22" width="1.2" height="10" fill="#D4A359" fill-opacity="0.65" />
+    <rect x="109.4" y="188" width="1.2" height="10" fill="#D4A359" fill-opacity="0.65" />
+    <rect x="22" y="109.4" width="10" height="1.2" fill="#D4A359" fill-opacity="0.65" />
+    <rect x="188" y="109.4" width="10" height="1.2" fill="#D4A359" fill-opacity="0.65" />
+
+    <!-- 1. AR SCANNER RETICLE CORNERS ("Point your phone at a marker and the object opens") -->
+    <g stroke="url(#antiqueGold)" stroke-width="2.4" stroke-linecap="square" fill="none" filter="url(#softShadow)">
+      <!-- Top-Left Reticle -->
+      <path d="M 38 64 L 38 38 L 64 38" />
+      <circle cx="45" cy="45" r="1.7" fill="#D4A359" stroke="none" />
+      <!-- Top-Right Reticle -->
+      <path d="M 156 38 L 182 38 L 182 64" />
+      <circle cx="175" cy="45" r="1.7" fill="#D4A359" stroke="none" />
+      <!-- Bottom-Left Reticle -->
+      <path d="M 38 156 L 38 182 L 64 182" />
+      <circle cx="45" cy="175" r="1.7" fill="#D4A359" stroke="none" />
+      <!-- Bottom-Right Reticle -->
+      <path d="M 182 156 L 182 182 L 156 182" />
+      <circle cx="175" cy="175" r="1.7" fill="#D4A359" stroke="none" />
+    </g>
+
+    <!-- 2. OPEN SPATIAL 3D CUBOID ("Nothing here is behind glass" - Isometric AR Bounds) -->
+    <g stroke="#D4A359" fill="none" stroke-linejoin="round">
+      <!-- Outer Isometric Hexagonal Wireframe -->
+      <path d="M 110 40 L 168 73 L 168 143 L 110 176 L 52 143 L 52 73 Z"
+            stroke="url(#antiqueGold)" stroke-width="1.35" stroke-opacity="0.6" />
+      <!-- Inner Isometric Depth Planes (Dashed Spatial Projection) -->
+      <path d="M 52 73 L 110 106 L 168 73" stroke-width="0.9" stroke-opacity="0.4" stroke-dasharray="3 3" />
+      <path d="M 110 106 L 110 176" stroke-width="0.9" stroke-opacity="0.35" stroke-dasharray="3 3" />
+    </g>
+
+    <!-- 3. HERITAGE JHAROKHA / CUSPED ARCHWAY ("...and the rooms they made them in") -->
+    <g filter="url(#softShadow)">
+      <!-- Outer Architectural Arch -->
+      <path d="M 64 156
+               L 64 97
+               C 64 73, 86 57, 110 45
+               C 134 57, 156 73, 156 97
+               L 156 156"
+            fill="#120F0C" fill-opacity="0.76"
+            stroke="url(#antiqueGold)" stroke-width="2.2" stroke-linecap="round" />
+
+      <!-- Inner Cusped Deccan/Mughal Arch Detail -->
+      <path d="M 71 154
+               L 71 99
+               C 71 85, 80 76, 89 71
+               C 94 63, 103 58, 110 52
+               C 117 58, 126 63, 131 71
+               C 140 76, 149 85, 149 99
+               L 149 154"
+            fill="none" stroke="url(#antiqueGold)" stroke-width="1.05" stroke-opacity="0.72" />
+
+      <!-- Architectural Plinth / Pedestal Base (Stepped Museum Plinth - using rects so gradients render crisply) -->
+      <rect x="55" y="155" width="110" height="2.2" rx="1.1" fill="url(#antiqueGold)" />
+      <rect x="66" y="161" width="88" height="1.6" rx="0.8" fill="#D4A359" fill-opacity="0.82" />
+      <rect x="79" y="166.5" width="62" height="1.2" rx="0.6" fill="#C8A062" fill-opacity="0.55" />
+    </g>
+
+    <!-- 4. CENTRAL ARTIFACT: BIDRI / KALASHA HERITAGE VESSEL ("the things people made") -->
+    <g filter="url(#softShadow)">
+      <!-- Finial Lotus Bud / Kalasha Tip -->
+      <path d="M 110 64 L 114 71 L 110 75 L 106 71 Z" fill="url(#antiqueGold)" />
+      <!-- Flared Lip Rim -->
+      <path d="M 97 76 L 123 76 L 119 81 L 101 81 Z" fill="url(#antiqueGold)" />
+      <!-- Slender Neck -->
+      <rect x="104" y="81" width="12" height="10" rx="1.5" fill="url(#goldVertical)" />
+      <!-- Decorative Collar Ring -->
+      <rect x="99.5" y="90" width="21" height="3.2" rx="1.5" fill="#F5E3BD" />
+
+      <!-- Main Sculpted Vessel Body (Bidri Surahi / Hookah Base Silhouette) -->
+      <path d="M 101 93
+               C 90 100, 82 113, 82 126
+               C 82 138, 91 146, 102 149
+               L 118 149
+               C 129 146, 138 138, 138 126
+               C 138 113, 130 100, 119 93
+               Z"
+            fill="url(#goldVertical)" stroke="#F5E3BD" stroke-width="0.95" />
+
+      <!-- Bidriware Silver-Cream Damascene Inlay Pattern on Vessel Belly -->
+      <path d="M 110 109 L 119 122.5 L 110 136 L 101 122.5 Z"
+            fill="#0D0B09" stroke="#F5F0EB" stroke-width="1.25" />
+      <path d="M 110 115.5 L 114.5 122.5 L 110 129.5 L 105.5 122.5 Z"
+            fill="#F5F0EB" />
+      <!-- Left & Right Inlay Chevrons -->
+      <path d="M 95 115.5 L 89.5 122.5 L 95 129.5" fill="none" stroke="#F5F0EB" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round" opacity="0.88" />
+      <path d="M 125 115.5 L 130.5 122.5 L 125 129.5" fill="none" stroke="#F5F0EB" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round" opacity="0.88" />
+      <!-- Horizontal AR Mesh Latitude Rings Across Vessel -->
+      <path d="M 87 111 Q 110 116 133 111" fill="none" stroke="#0D0B09" stroke-width="0.95" opacity="0.55" />
+      <path d="M 85 135 Q 110 140 135 135" fill="none" stroke="#0D0B09" stroke-width="0.95" opacity="0.55" />
+
+      <!-- Footed Vessel Base -->
+      <path d="M 99 149 L 121 149 L 125 155 L 95 155 Z" fill="url(#antiqueGold)" />
+    </g>
+
+    <!-- Subtle AR Vertex Nodes on Isometric Cube Corners -->
+    <g fill="#F5F0EB" stroke="#D4A359" stroke-width="1.2">
+      <circle cx="110" cy="40" r="2.6" />
+      <circle cx="168" cy="73" r="2.4" />
+      <circle cx="52" cy="73" r="2.4" />
+      <circle cx="168" cy="143" r="2.4" />
+      <circle cx="52" cy="143" r="2.4" />
+      <circle cx="110" cy="176" r="2.6" />
+    </g>
+</svg>
